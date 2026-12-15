@@ -1,0 +1,69 @@
+name: EduCRM Static CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate HTML, CSS & JS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify required files exist
+        run: |
+          for file in index.html styles.css app.js; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+
+      - name: Check JavaScript syntax
+        run: node --check app.js
+
+      - name: Verify HTML/CSS/JS linkage and IDs
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const js = fs.readFileSync("app.js", "utf8");
+            const css = fs.readFileSync("styles.css", "utf8");
+
+            if (/<style[\s>]/i.test(html)) {
+              throw new Error("Inline <style> tag is not allowed in index.html");
+            }
+            if (/<script(?![^>]*src=)[^>]*>/i.test(html)) {
+              throw new Error("Inline <script> block is not allowed in index.html");
+            }
+            if (!html.includes("href=\"./styles.css\"")) {
+              throw new Error("index.html must link ./styles.css");
+            }
+            if (!html.includes("src=\"./app.js\"")) {
+              throw new Error("index.html must link ./app.js");
+            }
+            if (/@media[^{]*max-width/i.test(css)) {
+              throw new Error("styles.css must use Mobile-First min-width media queries only");
+            }
+
+            const idsInJs = [...js.matchAll(/getElementById\("([^"]+)"\)/g)].map((m) => m[1]);
+            const missingIds = idsInJs.filter((id) => !html.includes(`id="${id}"`));
+            if (missingIds.length > 0) {
+              throw new Error("Missing element IDs in index.html: " + missingIds.join(", "));
+            }
+            console.log(`Validation passed: ${idsInJs.length} DOM IDs verified.`);
+          '
