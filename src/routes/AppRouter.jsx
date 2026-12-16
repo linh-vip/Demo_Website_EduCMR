@@ -36,7 +36,7 @@ export function AppRouter() {
   const placeholderRoutes = NAV_ITEMS.filter((item) => item.path !== "/dashboard");
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

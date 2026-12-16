@@ -1,4 +1,4 @@
-name: EduCRM Static CI
+name: EduCRM React CI
 
 on:
   push:
@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    name: Validate HTML, CSS & JS
+  build-and-validate:
+    name: Validate Structure & Build Vite React App
     runs-on: ubuntu-latest
 
     steps:
@@ -23,47 +23,59 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
-      - name: Verify required files exist
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify React architecture files
         run: |
-          for file in index.html styles.css app.js; do
+          for file in \
+            package.json \
+            vite.config.js \
+            index.html \
+            src/main.jsx \
+            src/App.jsx \
+            src/index.css \
+            src/context/RoleContext.jsx \
+            src/data/mockDashboardData.js \
+            src/layouts/MainLayout.jsx \
+            src/routes/AppRouter.jsx \
+            src/pages/DashboardPage.jsx \
+            src/pages/PlaceholderPage.jsx \
+            src/components/navigation/Sidebar.jsx \
+            src/components/navigation/TopHeader.jsx \
+            src/components/dashboard/KpiCardGrid.jsx \
+            src/components/dashboard/FunnelChartCard.jsx \
+            src/components/dashboard/TechDemandDonutCard.jsx \
+            src/components/dashboard/FollowUpTableCard.jsx \
+            src/components/common/AddLeadModal.jsx \
+            src/components/common/ToastNotification.jsx
+          do
             if [ ! -f "$file" ]; then
               echo "Missing required file: $file"
               exit 1
             fi
           done
 
-      - name: Check JavaScript syntax
-        run: node --check app.js
+          for legacy in styles.css app.js; do
+            if [ -f "$legacy" ]; then
+              echo "Legacy static file should be removed: $legacy"
+              exit 1
+            fi
+          done
 
-      - name: Verify HTML/CSS/JS linkage and IDs
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify build output
         run: |
-          node -e '
-            const fs = require("fs");
-            const html = fs.readFileSync("index.html", "utf8");
-            const js = fs.readFileSync("app.js", "utf8");
-            const css = fs.readFileSync("styles.css", "utf8");
-
-            if (/<style[\s>]/i.test(html)) {
-              throw new Error("Inline <style> tag is not allowed in index.html");
-            }
-            if (/<script(?![^>]*src=)[^>]*>/i.test(html)) {
-              throw new Error("Inline <script> block is not allowed in index.html");
-            }
-            if (!html.includes("href=\"./styles.css\"")) {
-              throw new Error("index.html must link ./styles.css");
-            }
-            if (!html.includes("src=\"./app.js\"")) {
-              throw new Error("index.html must link ./app.js");
-            }
-            if (/@media[^{]*max-width/i.test(css)) {
-              throw new Error("styles.css must use Mobile-First min-width media queries only");
-            }
-
-            const idsInJs = [...js.matchAll(/getElementById\("([^"]+)"\)/g)].map((m) => m[1]);
-            const missingIds = idsInJs.filter((id) => !html.includes(`id="${id}"`));
-            if (missingIds.length > 0) {
-              throw new Error("Missing element IDs in index.html: " + missingIds.join(", "));
-            }
-            console.log(`Validation passed: ${idsInJs.length} DOM IDs verified.`);
-          '
+          if [ ! -f "dist/index.html" ]; then
+            echo "Build output dist/index.html is missing"
+            exit 1
+          fi
+          if [ ! -d "dist/assets" ]; then
+            echo "Build output dist/assets directory is missing"
+            exit 1
+          fi
+          echo "CI build verification passed."
