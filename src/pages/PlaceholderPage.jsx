@@ -53,13 +53,10 @@ export function PlaceholderPage({ routePath }) {
               <h2 className="text-lg font-bold tracking-tight text-slate-900">
                 {title}
               </h2>
-              <span className="font-mono-num rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
-                {routePath}
-              </span>
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
               {navConfig?.description ||
-                "Mô-đun đang ở trạng thái khung chờ, sẵn sàng mở rộng trên cùng MainLayout và phân quyền RBAC."}
+                "Phân hệ quản trị và báo cáo vận hành tổng hợp của hệ thống EduCRM."}
             </p>
           </div>
         </div>
@@ -107,10 +104,10 @@ export function PlaceholderPage({ routePath }) {
 
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
           <div className="text-xs font-semibold text-slate-500">
-            Trạng thái kiến trúc
+            Trạng thái hệ thống
           </div>
           <p className="mt-1.5 text-sm font-semibold text-slate-700">
-            Khung trang chờ đã kết nối RBAC &amp; Context
+            Dữ liệu đã sẵn sàng theo phân quyền
           </p>
         </div>
       </div>

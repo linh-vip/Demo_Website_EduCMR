@@ -12,7 +12,7 @@ export function ToastNotification() {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed right-4 bottom-4 left-4 z-[80] flex flex-col gap-2.5 sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-[380px]"
+      className="pointer-events-none fixed top-[3px] left-1/2 z-[80] flex w-[calc(100%-24px)] max-w-[420px] -translate-x-1/2 flex-col gap-2 sm:w-full sm:max-w-[400px]"
     >
       {toasts.map((toast) => {
         const isSuccess = toast.variant === "success";

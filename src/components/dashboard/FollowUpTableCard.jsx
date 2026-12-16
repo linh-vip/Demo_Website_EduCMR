@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import { normalizeVietnameseText, useRole } from "../../context/RoleContext";
+import { formatDueDateLabel, getTaskBucket } from "../../data/mockTasksData";
+import { getTrackBadgeClass } from "../../data/mockLeadsData";
 
 const FILTER_TABS = [
   { key: "all", label: "Tất cả" },
@@ -140,7 +142,7 @@ export function FollowUpTableCard() {
                   <span
                     className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums ${
                       isSelected
-                        ? "bg-blue-50 text-blue-600"
+                        ? "bg-blue-50 text-[#2563EB]"
                         : "bg-slate-200/70 text-slate-600"
                     }`}
                   >
@@ -210,6 +212,7 @@ export function FollowUpTableCard() {
               <tbody className="flex flex-col gap-3 p-3 md:table-row-group md:p-0">
                 {filteredTasks.map((task) => {
                   const isDone = task.status === "done";
+                  const bucket = getTaskBucket(task);
 
                   return (
                     <tr
@@ -226,14 +229,24 @@ export function FollowUpTableCard() {
                           <span className="font-mono-num text-[13.5px] font-bold text-slate-900">
                             {task.time}
                           </span>
-                          {task.urgent && !isDone && (
+                          {bucket === "overdue" && (
                             <span className="inline-flex items-center rounded-[5px] border border-red-600/20 bg-red-50 px-1.5 py-0.5 text-[11px] font-bold text-red-600">
+                              Quá hạn
+                            </span>
+                          )}
+                          {task.urgent && !isDone && bucket !== "overdue" && (
+                            <span className="inline-flex items-center rounded-[5px] border border-pink-200 bg-pink-50 px-1.5 py-0.5 text-[11px] font-bold text-[#DB2777]">
                               Gấp
                             </span>
                           )}
                           {task.isNew && !isDone && (
                             <span className="inline-flex items-center rounded-[5px] border border-blue-600/20 bg-blue-50 px-1.5 py-0.5 text-[11px] font-bold text-blue-600">
                               Mới
+                            </span>
+                          )}
+                          {bucket === "upcoming" && (
+                            <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+                              {formatDueDateLabel(task.dueDate)}
                             </span>
                           )}
                         </div>
@@ -261,9 +274,18 @@ export function FollowUpTableCard() {
                         <span className="text-[11px] font-semibold text-slate-500 md:hidden">
                           Lộ trình
                         </span>
-                        <span className="inline-flex self-start rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-                          {task.background} &bull; {task.trackInterest}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`inline-flex rounded-md border px-2 py-0.5 text-xs font-semibold ${getTrackBadgeClass(
+                              task.trackInterest
+                            )}`}
+                          >
+                            {task.trackInterest}
+                          </span>
+                          <span className="inline-flex rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                            {task.background}
+                          </span>
+                        </div>
                       </td>
 
                       <td className="flex flex-col gap-1 text-[13px] md:table-cell md:border-b md:border-slate-200 md:px-5 md:py-3.5 md:align-middle">
@@ -273,9 +295,12 @@ export function FollowUpTableCard() {
                         <div className={isDone ? "text-slate-500" : "text-slate-900"}>
                           {task.taskText}
                         </div>
-                        {task.note && (
+                        {(task.callOutcome || task.note) && (
                           <div className="mt-1 text-[11.5px] text-green-600">
-                            Ghi chú: {task.note}
+                            {task.callOutcome && (
+                              <span className="font-semibold">{task.callOutcome}. </span>
+                            )}
+                            {task.note && <span>Ghi chú: {task.note}</span>}
                           </div>
                         )}
                       </td>
@@ -292,8 +317,8 @@ export function FollowUpTableCard() {
                             onClick={() => handleOpenActionModal(task)}
                             className={`inline-flex min-h-10 w-full items-center justify-center rounded-md border px-3.5 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] md:w-auto lg:h-[30px] lg:min-h-[30px] lg:px-3 lg:text-[12.5px] ${
                               task.urgent
-                                ? "border-blue-600 bg-blue-600 text-white hover:bg-blue-700"
-                                : "border-blue-600/25 bg-blue-50 text-blue-600 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                                ? "border-[#2563EB] bg-gradient-to-r from-[#2563EB] to-[#0284C7] text-white shadow-xs hover:from-[#1D4ED8] hover:to-[#0369A1]"
+                                : "border-[#2563EB]/25 bg-blue-50 text-[#2563EB] hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
                             }`}
                           >
                             {task.actionLabel}

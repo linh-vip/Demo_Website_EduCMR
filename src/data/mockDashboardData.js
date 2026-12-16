@@ -1,8 +1,8 @@
 export const ROLE_OPTIONS = [
-  { value: "sales", label: "Sales (Mặc định)" },
-  { value: "manager", label: "Manager" },
-  { value: "admin", label: "Admin" },
-  { value: "mentor", label: "Mentor / Học vụ" },
+  { value: "sales", label: "Tư vấn viên (Sales)" },
+  { value: "manager", label: "Trưởng phòng Tuyển sinh" },
+  { value: "admin", label: "Quản trị viên" },
+  { value: "mentor", label: "Giảng viên / Học vụ" },
 ];
 
 export const NAV_ITEMS = [
@@ -45,7 +45,7 @@ export const NAV_ITEMS = [
     defaultLabel: "Học thử & Test",
     icon: "CalendarCheck2",
     allowedRoles: ["sales", "manager", "admin", "mentor"],
-    description: "Lịch lớp học thử Demo, bài kiểm tra tư duy lập trình và đánh giá đầu vào.",
+    description: "Lịch lớp học thử trải nghiệm, bài kiểm tra tư duy lập trình và đánh giá đầu vào.",
   },
   {
     id: "students",
@@ -58,7 +58,7 @@ export const NAV_ITEMS = [
   {
     id: "courses",
     path: "/courses-classes",
-    defaultLabel: "Khóa học & Lớp (Chỉ xem)",
+    defaultLabel: "Khóa học & Lớp học",
     icon: "BookOpen",
     allowedRoles: ["sales", "manager", "admin", "mentor"],
     description: "Thông tin chương trình Fullstack, Frontend ReactJS, Backend và lịch khai giảng.",
@@ -77,7 +77,7 @@ export const NAV_ITEMS = [
     defaultLabel: "Quản trị hệ thống",
     icon: "Settings",
     allowedRoles: ["admin"],
-    description: "Cấu hình phân quyền RBAC, chi nhánh đào tạo, SLA và tích hợp nguồn Lead.",
+    description: "Cấu hình phân quyền người dùng, chi nhánh đào tạo, SLA và tích hợp nguồn Lead.",
   },
 ];
 
@@ -89,7 +89,7 @@ export const ROLE_CONFIGS = {
     initials: "MT",
     headerTitle: "Tổng quan Chỉ tiêu Cá nhân",
     period: "Tháng 12/2026",
-    rbacNotice: "Phân quyền RBAC (Sales): Đã ẩn mục Báo cáo tổng & Cài đặt hệ thống",
+    rbacNotice: "Vai trò Tư vấn viên: Quản lý chỉ tiêu, lịch nhắc và hồ sơ học viên",
     navLabels: {
       dashboard: "Tổng quan KPI",
       tasks: "Lịch nhắc việc",
@@ -119,7 +119,7 @@ export const ROLE_CONFIGS = {
     funnelStages: [
       { label: "1. Mới tiếp nhận", count: 18, unit: "Leads", tone: "blue-1", isWon: false },
       { label: "2. Đã tư vấn lộ trình Webapp", count: 12, unit: "Leads", tone: "blue-2", isWon: false },
-      { label: "3. Đăng ký học thử Demo / Test logic", count: 7, unit: "Leads", tone: "blue-3", isWon: false },
+      { label: "3. Đăng ký học thử & Test logic", count: 7, unit: "Leads", tone: "blue-3", isWon: false },
       { label: "4. Đã báo giá & xét học bổng", count: 5, unit: "Leads", tone: "blue-4", isWon: false },
       { label: "5. Chốt nhập học", count: 9, unit: "Học viên", tone: "won", isWon: true },
     ],
@@ -158,7 +158,7 @@ export const ROLE_CONFIGS = {
         phone: "0912.456.789",
         background: "Sinh viên IT",
         trackInterest: "Frontend ReactJS",
-        taskText: "Nhắc lịch tham gia lớp học thử Demo 19:00 tối",
+        taskText: "Nhắc lịch tham gia lớp học thử 19:00 tối",
         actionLabel: "Xác nhận",
         status: "pending",
         note: "",
@@ -218,7 +218,7 @@ export const ROLE_CONFIGS = {
     initials: "TH",
     headerTitle: "Tổng quan Hiệu suất Đội ngũ Tuyển sinh",
     period: "Tháng 12/2026",
-    rbacNotice: "Phân quyền RBAC (Manager): Đã mở Báo cáo doanh thu; ẩn Cài đặt hệ thống",
+    rbacNotice: "Vai trò Trưởng phòng Tuyển sinh: Theo dõi hiệu suất đội ngũ và báo cáo doanh thu",
     navLabels: {
       dashboard: "Tổng quan KPI",
       tasks: "Lịch nhắc việc",
@@ -248,7 +248,7 @@ export const ROLE_CONFIGS = {
     funnelStages: [
       { label: "1. Mới tiếp nhận", count: 74, unit: "Leads", tone: "blue-1", isWon: false },
       { label: "2. Đã tư vấn lộ trình Webapp", count: 56, unit: "Leads", tone: "blue-2", isWon: false },
-      { label: "3. Đăng ký học thử Demo / Test logic", count: 38, unit: "Leads", tone: "blue-3", isWon: false },
+      { label: "3. Đăng ký học thử & Test logic", count: 38, unit: "Leads", tone: "blue-3", isWon: false },
       { label: "4. Đã báo giá & xét học bổng", count: 29, unit: "Leads", tone: "blue-4", isWon: false },
       { label: "5. Chốt nhập học", count: 45, unit: "Học viên", tone: "won", isWon: true },
     ],
@@ -317,7 +317,7 @@ export const ROLE_CONFIGS = {
     initials: "QB",
     headerTitle: "Tổng quan Vận hành Hệ thống EduCRM",
     period: "Tháng 12/2026",
-    rbacNotice: "Phân quyền RBAC (Admin): Toàn quyền Báo cáo tổng & Quản trị hệ thống",
+    rbacNotice: "Vai trò Quản trị viên: Toàn quyền báo cáo và quản trị hệ thống",
     navLabels: {
       dashboard: "Tổng quan KPI",
       tasks: "Lịch nhắc việc",
@@ -347,7 +347,7 @@ export const ROLE_CONFIGS = {
     funnelStages: [
       { label: "1. Mới tiếp nhận", count: 142, unit: "Leads", tone: "blue-1", isWon: false },
       { label: "2. Đã tư vấn lộ trình Webapp", count: 108, unit: "Leads", tone: "blue-2", isWon: false },
-      { label: "3. Đăng ký học thử Demo / Test logic", count: 76, unit: "Leads", tone: "blue-3", isWon: false },
+      { label: "3. Đăng ký học thử & Test logic", count: 76, unit: "Leads", tone: "blue-3", isWon: false },
       { label: "4. Đã báo giá & xét học bổng", count: 61, unit: "Leads", tone: "blue-4", isWon: false },
       { label: "5. Chốt nhập học", count: 88, unit: "Học viên", tone: "won", isWon: true },
     ],
@@ -401,10 +401,10 @@ export const ROLE_CONFIGS = {
     initials: "HA",
     headerTitle: "Tổng quan Lớp học thử & Chấm Test",
     period: "Tháng 12/2026",
-    rbacNotice: "Phân quyền RBAC (Mentor / Học vụ): Chế độ Học thử, Chấm bài Test & Lớp học",
+    rbacNotice: "Vai trò Giảng viên / Học vụ: Phụ trách lớp học thử, chấm bài Test và học viên",
     navLabels: {
       dashboard: "Tổng quan Đào tạo",
-      tasks: "Lịch chấm Test & Demo",
+      tasks: "Lịch chấm Test & Học thử",
       trials: "Học thử & Test",
     },
     kpi: {
@@ -412,7 +412,7 @@ export const ROLE_CONFIGS = {
       revenueValue: "14 Bài",
       revenueProgress: 78,
       revenueMeta: "78% bài tuần này đã phản hồi đúng hạn",
-      leadsTitle: "Lớp học thử Demo tối nay",
+      leadsTitle: "Lớp học thử tối nay",
       leadsCount: 3,
       leadsUnit: "Lớp học",
       uncalledCount: 2,
@@ -427,10 +427,10 @@ export const ROLE_CONFIGS = {
       conversionUnit: "Học viên học thử",
     },
     funnelTitle: "Tiến độ Học viên Học thử & Kiểm tra đầu vào",
-    funnelSubtitle: "Theo dõi từ buổi Demo đến quyết định xếp lớp chính thức",
+    funnelSubtitle: "Theo dõi từ buổi học thử đến quyết định xếp lớp chính thức",
     funnelStages: [
-      { label: "1. Đăng ký học thử Demo", count: 24, unit: "Học viên", tone: "blue-1", isWon: false },
-      { label: "2. Đã tham gia buổi học Demo", count: 21, unit: "Học viên", tone: "blue-2", isWon: false },
+      { label: "1. Đăng ký học thử trải nghiệm", count: 24, unit: "Học viên", tone: "blue-1", isWon: false },
+      { label: "2. Đã tham gia buổi học thử", count: 21, unit: "Học viên", tone: "blue-2", isWon: false },
       { label: "3. Đã nộp bài Test tư duy lập trình", count: 19, unit: "Bài Test", tone: "blue-3", isWon: false },
       { label: "4. Đã phỏng vấn 1-1 với Mentor", count: 15, unit: "Học viên", tone: "blue-4", isWon: false },
       { label: "5. Đủ điều kiện nhập học chính thức", count: 13, unit: "Học viên", tone: "won", isWon: true },
@@ -443,8 +443,8 @@ export const ROLE_CONFIGS = {
       "Frontend ReactJS": 18,
       "Backend Laravel/Node": 10,
     },
-    tableTitle: "Lịch chấm bài Test & Đứng lớp Demo Hôm nay",
-    tableSubtitle: "Đồng bộ từ Lịch chấm Test & Demo",
+    tableTitle: "Lịch chấm bài Test & Đứng lớp Học thử Hôm nay",
+    tableSubtitle: "Lịch phụ trách học thử và đánh giá đầu vào",
     tasks: [
       {
         id: "mtr-1",
@@ -470,7 +470,7 @@ export const ROLE_CONFIGS = {
         phone: "0912.456.789",
         background: "Sinh viên IT",
         trackInterest: "Frontend ReactJS",
-        taskText: "Đứng lớp học thử Demo ReactJS & điểm danh đầu giờ",
+        taskText: "Đứng lớp học thử ReactJS & điểm danh đầu giờ",
         actionLabel: "Xác nhận",
         status: "pending",
         note: "",

@@ -1,11 +1,11 @@
 import { useRole } from "../../context/RoleContext";
 
 const TONE_CLASS_MAP = {
-  "blue-1": "bg-blue-700",
-  "blue-2": "bg-blue-600",
-  "blue-3": "bg-blue-500",
-  "blue-4": "bg-blue-400",
-  won: "bg-green-600",
+  "blue-1": "bg-[#2563EB]",
+  "blue-2": "bg-[#0284C7]",
+  "blue-3": "bg-[#06B6D4]",
+  "blue-4": "bg-[#EC4899]",
+  won: "bg-[#10B981]",
 };
 
 function formatTwoDigits(value) {
@@ -40,7 +40,7 @@ export function FunnelChartCard() {
                 <span className="font-medium text-slate-900">{stage.label}</span>
                 <span
                   className={`whitespace-nowrap font-bold tabular-nums ${
-                    stage.isWon ? "text-green-600" : "text-slate-600"
+                    stage.isWon ? "text-[#059669]" : "text-slate-600"
                   }`}
                 >
                   {formatTwoDigits(stage.count)} {stage.unit}

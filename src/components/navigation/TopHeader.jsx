@@ -14,7 +14,9 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
     openAddLeadModal,
   } = useRole();
 
-  const currentNav = NAV_ITEMS.find((item) => item.path === pathname);
+  const currentNav = NAV_ITEMS.find(
+    (item) => pathname === item.path || pathname.startsWith(`${item.path}/`)
+  );
   const pageTitle =
     pathname === "/dashboard" || !currentNav
       ? activeRoleData.headerTitle
@@ -61,14 +63,14 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm tên, SĐT học viên..."
             autoComplete="off"
-            className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-500 transition-colors duration-150 hover:border-slate-300 focus-visible:border-blue-600 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:h-9 lg:pl-8 lg:text-[13px]"
+            className="h-11 w-full rounded-lg border border-slate-200 bg-slate-50 pr-3 pl-9 text-sm text-slate-900 placeholder:text-slate-500 transition-colors duration-150 hover:border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20 focus-visible:border-[#06B6D4] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#06B6D4]/20 lg:h-9 lg:pl-8 lg:text-[13px]"
           />
         </div>
 
         <button
           type="button"
           onClick={openAddLeadModal}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-4 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] sm:w-auto lg:h-9 lg:min-h-9 lg:text-[13px]"
+          className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-[13.5px] font-semibold text-white shadow-sm shadow-blue-500/20 transition-all duration-150 hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:w-auto lg:h-9 lg:min-h-9 lg:text-[13px]"
         >
           <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Thêm Lead mới</span>
@@ -76,16 +78,16 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
 
         <div className="flex h-11 flex-1 basis-[160px] items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 pr-2 pl-2.5 sm:flex-none lg:h-9">
           <label
-            htmlFor="rbac-role-select"
+            htmlFor="account-role-select"
             className="whitespace-nowrap text-[11.5px] font-semibold text-slate-500"
           >
-            RBAC Demo
+            Vai trò:
           </label>
           <select
-            id="rbac-role-select"
+            id="account-role-select"
             value={currentRole}
             onChange={(e) => switchRole(e.target.value)}
-            aria-label="Chuyển đổi vai trò RBAC Demo"
+            aria-label="Chuyển đổi vai trò tài khoản"
             className="w-full cursor-pointer border-none bg-transparent pr-1 text-[13px] font-semibold text-slate-900 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto lg:text-[12.5px]"
           >
             {ROLE_OPTIONS.map((option) => (
@@ -97,12 +99,12 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
         </div>
 
         <div
-          title="Tài khoản đang giả lập"
+          title="Tài khoản đang làm việc"
           className="inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white pr-3 pl-2 lg:h-9"
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#0F172A] text-[10.5px] font-bold text-white lg:h-6 lg:w-6"
+            className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#06B6D4] text-[10.5px] font-bold text-white shadow-xs lg:h-6 lg:w-6"
           >
             {activeRoleData.initials}
           </span>

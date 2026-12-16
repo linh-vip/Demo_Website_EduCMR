@@ -3,16 +3,16 @@ import {
   BookOpen,
   CalendarCheck2,
   CheckSquare,
-  Code2,
   Filter,
   GraduationCap,
   LayoutDashboard,
   Settings,
-  Shield,
+  TrendingUp,
   Users,
   X,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import { BrandLogo } from "../common/BrandLogo";
 import { useRole } from "../../context/RoleContext";
 import { NAV_ITEMS } from "../../data/mockDashboardData";
 
@@ -50,26 +50,13 @@ export function Sidebar({ isOpen, onClose }) {
           isOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full invisible lg:visible"
         }`}
       >
-        <div className="flex min-h-16 items-center gap-3 border-b border-white/10 px-4 py-3 lg:h-16 lg:py-0">
-          <div
-            className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white"
-            aria-hidden="true"
-          >
-            <Code2 className="h-5 w-5" strokeWidth={2} />
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[15px] font-bold leading-tight tracking-tight text-white">
-              EduCRM
-            </span>
-            <span className="truncate text-[11px] font-medium text-slate-400">
-              Đào tạo Lập trình Webapp
-            </span>
-          </div>
+        <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 px-4">
+          <BrandLogo onClick={onClose} />
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng menu điều hướng"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-300 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 active:scale-[0.97] lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-300 transition-colors duration-150 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] lg:hidden"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2} />
           </button>
@@ -87,9 +74,9 @@ export function Sidebar({ isOpen, onClose }) {
                     to={item.path}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `group flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-[13.5px] font-medium leading-snug transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 lg:min-h-[38px] lg:px-2.5 lg:py-2 lg:text-[13px] ${
+                      `group flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-[13.5px] font-medium leading-snug transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] lg:min-h-[38px] lg:px-2.5 lg:py-2 lg:text-[13px] ${
                         isActive
-                          ? "border-blue-400/30 bg-blue-600/20 font-semibold text-white"
+                          ? "border-[#06B6D4]/40 bg-gradient-to-r from-[#2563EB]/25 to-[#06B6D4]/15 font-semibold text-white"
                           : "border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-white"
                       }`
                     }
@@ -98,7 +85,7 @@ export function Sidebar({ isOpen, onClose }) {
                       <>
                         <IconComponent
                           className={`h-[18px] w-[18px] shrink-0 transition-colors ${
-                            isActive ? "text-blue-400" : "text-slate-400 group-hover:text-slate-200"
+                            isActive ? "text-[#38BDF8]" : "text-slate-400 group-hover:text-slate-200"
                           }`}
                           strokeWidth={1.75}
                           aria-hidden="true"
@@ -108,7 +95,7 @@ export function Sidebar({ isOpen, onClose }) {
                           <span
                             aria-label="Số việc chưa xong"
                             className={`inline-flex h-5 min-w-[22px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold text-white tabular-nums ${
-                              pendingTasksCount === 0 ? "bg-green-600" : "bg-blue-600"
+                              pendingTasksCount === 0 ? "bg-emerald-600" : "bg-[#EC4899]"
                             }`}
                           >
                             {pendingTasksCount}
@@ -123,11 +110,32 @@ export function Sidebar({ isOpen, onClose }) {
           </ul>
         </nav>
 
-        <div className="border-t border-white/10 p-3">
-          <div className="flex items-start gap-2 rounded-lg border border-slate-400/20 bg-slate-800/85 px-3 py-2.5">
-            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" strokeWidth={1.75} aria-hidden="true" />
-            <p className="text-[11.5px] leading-[1.45] text-slate-300">
-              {activeRoleData.rbacNotice}
+        <div className="border-t border-slate-800/80 p-3">
+          <div className="rounded-lg border border-slate-700/70 bg-slate-800/80 px-3 py-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-200">
+                <TrendingUp className="h-3.5 w-3.5 text-[#38BDF8]" strokeWidth={2} aria-hidden="true" />
+                KPI Tháng 12
+              </span>
+              <span className="text-[11.5px] font-bold text-[#38BDF8] tabular-nums">
+                {activeRoleData.kpi?.revenueProgress ?? 84}%
+              </span>
+            </div>
+            <div
+              className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-700/80"
+              role="progressbar"
+              aria-valuenow={activeRoleData.kpi?.revenueProgress ?? 84}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Tiến độ KPI tháng 12"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#EC4899] transition-all duration-300"
+                style={{ width: `${Math.min(100, activeRoleData.kpi?.revenueProgress ?? 84)}%` }}
+              />
+            </div>
+            <p className="mt-2 text-[10.5px] font-medium text-slate-400">
+              EduCRM • Hệ thống Quản lý Đào tạo
             </p>
           </div>
         </div>
