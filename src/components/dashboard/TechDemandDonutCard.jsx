@@ -31,13 +31,13 @@ export function TechDemandDonutCard() {
     },
     {
       label: "Frontend ReactJS",
-      dotClass: "bg-[#0EA5E9]",
+      dotClass: "bg-[#06B6D4]",
       pct: pctFrontend,
       count: frontend,
     },
     {
       label: "Backend Laravel/Node",
-      dotClass: "bg-[#16A34A]",
+      dotClass: "bg-[#EC4899]",
       pct: pctBackend,
       count: backend,
     },
@@ -89,7 +89,7 @@ export function TechDemandDonutCard() {
                   cy="78"
                   r={radius}
                   fill="none"
-                  stroke="#0EA5E9"
+                  stroke="#06B6D4"
                   strokeWidth="26"
                   strokeDasharray={`${frontendLen} ${circumference}`}
                   strokeDashoffset={-fullstackLen}
@@ -100,7 +100,7 @@ export function TechDemandDonutCard() {
                   cy="78"
                   r={radius}
                   fill="none"
-                  stroke="#16A34A"
+                  stroke="#EC4899"
                   strokeWidth="26"
                   strokeDasharray={`${backendLen} ${circumference}`}
                   strokeDashoffset={-(fullstackLen + frontendLen)}

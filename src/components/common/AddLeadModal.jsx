@@ -245,7 +245,7 @@ export function AddLeadModal() {
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-blue-600 px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-[13.5px] font-semibold text-white shadow-sm shadow-blue-500/20 transition-all hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
             >
               Lưu Lead &amp; Tạo lịch nhắc
             </button>

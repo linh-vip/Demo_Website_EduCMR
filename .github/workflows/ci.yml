@@ -39,9 +39,21 @@ jobs:
             src/index.css \
             src/context/RoleContext.jsx \
             src/data/mockDashboardData.js \
+            src/data/mockTasksData.js \
+            src/data/mockLeadsData.js \
+            src/data/mockTrialsData.js \
+            src/data/mockStudentsData.js \
+            src/data/mockCoursesData.js \
             src/layouts/MainLayout.jsx \
             src/routes/AppRouter.jsx \
             src/pages/DashboardPage.jsx \
+            src/pages/TasksPage.jsx \
+            src/pages/LeadsPage.jsx \
+            src/pages/PipelinePage.jsx \
+            src/pages/TrialAssessmentsPage.jsx \
+            src/pages/StudentsPage.jsx \
+            src/pages/StudentDetailPage.jsx \
+            src/pages/CoursesClassesPage.jsx \
             src/pages/PlaceholderPage.jsx \
             src/components/navigation/Sidebar.jsx \
             src/components/navigation/TopHeader.jsx \
@@ -49,6 +61,37 @@ jobs:
             src/components/dashboard/FunnelChartCard.jsx \
             src/components/dashboard/TechDemandDonutCard.jsx \
             src/components/dashboard/FollowUpTableCard.jsx \
+            src/components/tasks/TaskSummaryBar.jsx \
+            src/components/tasks/TaskFilterBar.jsx \
+            src/components/tasks/TaskGroupList.jsx \
+            src/components/tasks/CompleteTaskModal.jsx \
+            src/components/tasks/RescheduleTaskModal.jsx \
+            src/components/tasks/AddTaskModal.jsx \
+            src/components/leads/LeadSummaryStats.jsx \
+            src/components/leads/LeadFilterBar.jsx \
+            src/components/leads/LeadTable.jsx \
+            src/components/leads/LeadDetailDrawer.jsx \
+            src/components/leads/BookTrialModal.jsx \
+            src/components/leads/AssignLeadModal.jsx \
+            src/components/pipeline/PipelineSummaryBar.jsx \
+            src/components/pipeline/KanbanBoard.jsx \
+            src/components/pipeline/DealCard.jsx \
+            src/components/pipeline/QuoteScholarshipModal.jsx \
+            src/components/pipeline/EnrollConfirmModal.jsx \
+            src/components/pipeline/LostReasonModal.jsx \
+            src/components/trials/TrialSummaryBar.jsx \
+            src/components/trials/TrialFilterBar.jsx \
+            src/components/trials/TrialScheduleTable.jsx \
+            src/components/trials/ScheduleTrialModal.jsx \
+            src/components/trials/AssessmentResultModal.jsx \
+            src/components/students/StudentSummaryStats.jsx \
+            src/components/students/StudentFilterBar.jsx \
+            src/components/students/StudentTable.jsx \
+            src/components/students/CreateUpsellModal.jsx \
+            src/components/courses/CourseCatalogGrid.jsx \
+            src/components/courses/CourseSyllabusModal.jsx \
+            src/components/courses/ClassScheduleTable.jsx \
+            src/components/courses/CourseAdminModal.jsx \
             src/components/common/AddLeadModal.jsx \
             src/components/common/ToastNotification.jsx
           do

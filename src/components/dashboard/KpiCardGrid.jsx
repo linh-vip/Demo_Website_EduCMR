@@ -25,7 +25,7 @@ export function KpiCardGrid() {
             </span>
             <span
               aria-hidden="true"
-              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-600"
+              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]"
             >
               <DollarSign className="h-4 w-4" strokeWidth={1.75} />
             </span>
@@ -42,11 +42,11 @@ export function KpiCardGrid() {
               className="h-[7px] w-full overflow-hidden rounded-full bg-slate-100"
             >
               <div
-                className="h-full rounded-full bg-green-600 transition-all duration-200 ease-out"
+                className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] transition-all duration-200 ease-out"
                 style={{ width: `${kpi.revenueProgress}%` }}
               />
             </div>
-            <span className="text-xs font-semibold text-green-600 tabular-nums">
+            <span className="text-xs font-semibold text-[#2563EB] tabular-nums">
               {kpi.revenueMeta}
             </span>
           </div>
@@ -60,7 +60,7 @@ export function KpiCardGrid() {
             </span>
             <span
               aria-hidden="true"
-              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600"
+              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-pink-50 text-[#EC4899]"
             >
               <UserPlus className="h-4 w-4" strokeWidth={1.75} />
             </span>
@@ -70,11 +70,11 @@ export function KpiCardGrid() {
           </div>
           <div className="flex min-h-6 items-center">
             {kpi.uncalledCount > 0 ? (
-              <span className="inline-flex items-center rounded-md border border-orange-600/20 bg-orange-50 px-2.5 py-0.5 text-xs font-semibold text-orange-600 tabular-nums">
+              <span className="inline-flex items-center rounded-md border border-pink-200 bg-pink-50 px-2.5 py-0.5 text-xs font-semibold text-[#DB2777] tabular-nums">
                 {kpi.uncalledCount} {kpi.uncalledSuffix}
               </span>
             ) : (
-              <span className="inline-flex items-center rounded-md border border-green-600/20 bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-green-600 tabular-nums">
+              <span className="inline-flex items-center rounded-md border border-emerald-600/20 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 tabular-nums">
                 Đã xử lý 100% đầu việc ưu tiên
               </span>
             )}
@@ -89,7 +89,7 @@ export function KpiCardGrid() {
             </span>
             <span
               aria-hidden="true"
-              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600"
+              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[#06B6D4]"
             >
               <Calendar className="h-4 w-4" strokeWidth={1.75} />
             </span>
@@ -98,7 +98,7 @@ export function KpiCardGrid() {
             {formatTwoDigits(kpi.trialsCount)} {kpi.trialsUnit}
           </div>
           <div className="flex min-h-6 items-center">
-            <span className="inline-flex items-center rounded-md border border-sky-600/20 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-600 tabular-nums">
+            <span className="inline-flex items-center rounded-md border border-cyan-200 bg-cyan-50 px-2.5 py-0.5 text-xs font-semibold text-[#0891B2] tabular-nums">
               {kpi.trialsMeta}
             </span>
           </div>
@@ -112,7 +112,7 @@ export function KpiCardGrid() {
             </span>
             <span
               aria-hidden="true"
-              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-900"
+              className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-[#4F46E5]"
             >
               <TrendingUp className="h-4 w-4" strokeWidth={1.75} />
             </span>
