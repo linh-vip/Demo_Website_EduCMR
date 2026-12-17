@@ -20,26 +20,26 @@ export function ToastNotification() {
           <div
             key={toast.id}
             role="status"
-            className="animate-toast-in pointer-events-auto flex items-start gap-2.5 rounded-[10px] border border-white/15 bg-[#0F172A] px-3.5 py-3 text-[13px] leading-snug text-white shadow-xl"
+            className="animate-toast-in pointer-events-auto flex items-start gap-2.5 rounded-xl border border-white/15 bg-[#0F172A] px-4 py-3 text-sm leading-snug text-white shadow-xl"
           >
             {isSuccess ? (
               <CheckCircle2
-                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-green-400"
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-emerald-400"
                 strokeWidth={2}
                 aria-hidden="true"
               />
             ) : (
               <Info
-                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-blue-400"
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#06B6D4]"
                 strokeWidth={2}
                 aria-hidden="true"
               />
             )}
 
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-semibold text-white">{toast.title}</div>
+              <div className="text-sm font-semibold text-white">{toast.title}</div>
               {toast.message && (
-                <div className="mt-0.5 text-xs text-slate-300">{toast.message}</div>
+                <div className="mt-0.5 text-xs font-medium text-slate-300">{toast.message}</div>
               )}
             </div>
 

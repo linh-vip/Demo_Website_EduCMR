@@ -17,13 +17,13 @@ export function FunnelChartCard() {
   const maxCount = Math.max(...activeRoleData.funnelStages.map((s) => s.count), 1);
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-12px_rgba(15,23,42,0.08)] sm:p-5">
-      <div className="mb-3.5 flex items-start justify-between gap-3">
+    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-[15px] font-bold tracking-tight text-slate-900">
+          <h2 className="text-base font-semibold text-slate-800">
             {activeRoleData.funnelTitle}
           </h2>
-          <p className="mt-0.5 text-[12.5px] text-slate-500">
+          <p className="mt-0.5 text-xs font-medium text-slate-500">
             {activeRoleData.funnelSubtitle}
           </p>
         </div>
@@ -32,15 +32,15 @@ export function FunnelChartCard() {
       <div className="flex flex-col gap-3.5">
         {activeRoleData.funnelStages.map((stage) => {
           const widthPct = Math.max(8, Math.round((stage.count / maxCount) * 100));
-          const barColorClass = TONE_CLASS_MAP[stage.tone] || "bg-blue-600";
+          const barColorClass = TONE_CLASS_MAP[stage.tone] || "bg-[#2563EB]";
 
           return (
             <div key={stage.label} className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-3 text-[13px]">
-                <span className="font-medium text-slate-900">{stage.label}</span>
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="font-medium text-slate-600">{stage.label}</span>
                 <span
-                  className={`whitespace-nowrap font-bold tabular-nums ${
-                    stage.isWon ? "text-[#059669]" : "text-slate-600"
+                  className={`whitespace-nowrap font-semibold tabular-nums ${
+                    stage.isWon ? "text-emerald-600" : "text-slate-800"
                   }`}
                 >
                   {formatTwoDigits(stage.count)} {stage.unit}

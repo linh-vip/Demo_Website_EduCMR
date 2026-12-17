@@ -1,8 +1,8 @@
 export const ROLE_OPTIONS = [
-  { value: "sales", label: "Tư vấn viên (Sales)" },
+  { value: "sales", label: "Tư vấn viên" },
   { value: "manager", label: "Trưởng phòng Tuyển sinh" },
   { value: "admin", label: "Quản trị viên" },
-  { value: "mentor", label: "Giảng viên / Học vụ" },
+  { value: "mentor", label: "Giảng viên" },
 ];
 
 export const NAV_ITEMS = [
@@ -74,17 +74,17 @@ export const NAV_ITEMS = [
   {
     id: "settings",
     path: "/settings",
-    defaultLabel: "Quản trị hệ thống",
+    defaultLabel: "Cài đặt hệ thống",
     icon: "Settings",
     allowedRoles: ["admin"],
-    description: "Cấu hình phân quyền người dùng, chi nhánh đào tạo, SLA và tích hợp nguồn Lead.",
+    description: "Quản lý tài khoản nhân sự, phân quyền truy cập, chính sách tuyển sinh và nhật ký thao tác.",
   },
 ];
 
 export const ROLE_CONFIGS = {
   sales: {
     roleKey: "sales",
-    roleLabel: "Sales",
+    roleLabel: "Tư vấn viên",
     userName: "Minh Tuấn",
     initials: "MT",
     headerTitle: "Tổng quan Chỉ tiêu Cá nhân",
@@ -213,7 +213,7 @@ export const ROLE_CONFIGS = {
   },
   manager: {
     roleKey: "manager",
-    roleLabel: "Manager",
+    roleLabel: "Trưởng phòng Tuyển sinh",
     userName: "Thu Hà",
     initials: "TH",
     headerTitle: "Tổng quan Hiệu suất Đội ngũ Tuyển sinh",
@@ -312,7 +312,7 @@ export const ROLE_CONFIGS = {
   },
   admin: {
     roleKey: "admin",
-    roleLabel: "Admin",
+    roleLabel: "Quản trị viên",
     userName: "Quốc Bảo",
     initials: "QB",
     headerTitle: "Tổng quan Vận hành Hệ thống EduCRM",
@@ -396,15 +396,15 @@ export const ROLE_CONFIGS = {
   },
   mentor: {
     roleKey: "mentor",
-    roleLabel: "Mentor / Học vụ",
+    roleLabel: "Giảng viên",
     userName: "Hoàng Anh",
     initials: "HA",
     headerTitle: "Tổng quan Lớp học thử & Chấm Test",
     period: "Tháng 12/2026",
-    rbacNotice: "Vai trò Giảng viên / Học vụ: Phụ trách lớp học thử, chấm bài Test và học viên",
+    rbacNotice: "Vai trò Giảng viên: Phụ trách lớp học thử, chấm bài Test và học viên",
     navLabels: {
       dashboard: "Tổng quan Đào tạo",
-      tasks: "Lịch chấm Test & Học thử",
+      tasks: "Lịch chấm & Học thử",
       trials: "Học thử & Test",
     },
     kpi: {

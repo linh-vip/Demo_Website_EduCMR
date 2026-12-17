@@ -85,13 +85,13 @@ export function EnrollConfirmModal({ lead, onClose, onConfirm }) {
       }}
       className="fixed inset-0 z-[65] flex items-end justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:items-center sm:p-5"
     >
-      <div className="animate-modal-in max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-[18px] py-4">
+      <div className="animate-modal-in max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
           <div>
-            <h2 id="enroll-modal-title" className="text-[15.5px] font-bold text-slate-900">
+            <h2 id="enroll-modal-title" className="text-base font-semibold text-slate-800">
               Xác nhận Chốt nhập học chính thức
             </h2>
-            <p className="mt-0.5 text-[12.5px] text-slate-500">
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               {lead.fullName} ({lead.phone}) &bull; Tự động tạo hồ sơ học viên chính thức
             </p>
           </div>
@@ -99,15 +99,15 @@ export function EnrollConfirmModal({ lead, onClose, onConfirm }) {
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:h-8 lg:w-8"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 p-[18px]">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="enroll-class-select" className="text-[12.5px] font-semibold text-slate-900">
+            <label htmlFor="enroll-class-select" className="text-xs font-medium text-slate-700">
               Lớp khai giảng dự kiến
             </label>
             <select
@@ -115,7 +115,7 @@ export function EnrollConfirmModal({ lead, onClose, onConfirm }) {
               id="enroll-class-select"
               value={classCode}
               onChange={(e) => setClassCode(e.target.value)}
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             >
               {classOptions.map((cls) => (
                 <option key={cls.code} value={cls.code}>
@@ -125,16 +125,16 @@ export function EnrollConfirmModal({ lead, onClose, onConfirm }) {
             </select>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="enroll-payment-method" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="enroll-payment-method" className="text-xs font-medium text-slate-700">
                 Hình thức đóng học phí
               </label>
               <select
                 id="enroll-payment-method"
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               >
                 {PAYMENT_METHODS.map((method) => (
                   <option key={method} value={method}>
@@ -145,32 +145,32 @@ export function EnrollConfirmModal({ lead, onClose, onConfirm }) {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="enroll-tuition-paid" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="enroll-tuition-paid" className="text-xs font-medium text-slate-700">
                 Học phí chốt thực thu (VNĐ)
               </label>
               <input
                 id="enroll-tuition-paid"
                 type="number"
                 min={0}
-                step={100000}
+                step={1000}
                 value={tuitionPaid}
                 onChange={(e) => setTuitionPaid(Number(e.target.value))}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 tabular-nums focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-green-200 bg-green-50/80 px-4 py-3">
-            <span className="text-xs font-semibold text-green-900">
+          <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3">
+            <span className="text-xs font-medium text-emerald-900">
               Ghi nhận doanh thu &amp; Xếp lớp {classCode}
             </span>
-            <span className="text-lg font-bold text-green-700 tabular-nums">
+            <span className="text-lg font-bold text-emerald-700 tabular-nums">
               {formatVnd(tuitionPaid)}
             </span>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="enroll-note" className="text-[12.5px] font-semibold text-slate-900">
+            <label htmlFor="enroll-note" className="text-xs font-medium text-slate-700">
               Ghi chú nhập học (tuỳ chọn)
             </label>
             <textarea
@@ -179,21 +179,21 @@ export function EnrollConfirmModal({ lead, onClose, onConfirm }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Ví dụ: Đã nhận chuyển khoản cọc giữ chỗ, cấp tài khoản LMS..."
-              className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:text-[13px]"
+              className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             />
           </div>
 
-          <div className="flex flex-col-reverse gap-2 pt-1.5 sm:flex-row sm:justify-end sm:gap-2.5">
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-[13.5px] font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] sm:w-auto"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-green-600 px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:scale-[0.97] sm:w-auto"
             >
               <CheckCircle2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span>Xác nhận Chốt nhập học</span>

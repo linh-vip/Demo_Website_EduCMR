@@ -44,19 +44,19 @@ export function TechDemandDonutCard() {
   ];
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-12px_rgba(15,23,42,0.08)] sm:p-5">
-      <div className="mb-3.5 flex items-start justify-between gap-3">
+    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-[15px] font-bold tracking-tight text-slate-900">
+          <h2 className="text-base font-semibold text-slate-800">
             {activeRoleData.donutTitle}
           </h2>
-          <p className="mt-0.5 text-[12.5px] text-slate-500">
+          <p className="mt-0.5 text-xs font-medium text-slate-500">
             {activeRoleData.donutSubtitle}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-[18px] pt-1 sm:flex-row sm:gap-6 lg:flex-col lg:gap-5">
+      <div className="flex flex-col items-center gap-5 pt-1 sm:flex-row sm:gap-6 lg:flex-col lg:gap-5">
         <div
           role="img"
           aria-label={`Biểu đồ tròn phân bổ mảng Webapp: Fullstack ${pctFullstack}%, Frontend ${pctFrontend}%, Backend ${pctBackend}%`}
@@ -110,11 +110,11 @@ export function TechDemandDonutCard() {
             )}
           </svg>
 
-          <div className="absolute flex h-[102px] w-[102px] flex-col items-center justify-center rounded-full bg-white shadow-[0_2px_8px_rgba(15,23,42,0.06)] lg:h-[108px] lg:w-[108px]">
-            <span className="text-[17px] font-bold leading-tight text-slate-900 tabular-nums lg:text-lg">
+          <div className="absolute flex h-[104px] w-[104px] flex-col items-center justify-center rounded-full bg-white shadow-sm lg:h-[108px] lg:w-[108px]">
+            <span className="text-base font-bold leading-tight text-slate-900 tabular-nums lg:text-lg">
               {total} {unitLabel}
             </span>
-            <span className="text-[11.5px] font-medium text-slate-500">
+            <span className="text-xs font-medium text-slate-500">
               {activeRoleData.donutScope}
             </span>
           </div>
@@ -124,16 +124,16 @@ export function TechDemandDonutCard() {
           {legendEntries.map((entry) => (
             <li
               key={entry.label}
-              className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2"
+              className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
             >
               <span
                 aria-hidden="true"
-                className={`h-2.5 w-2.5 shrink-0 rounded-[3px] ${entry.dotClass}`}
+                className={`h-2.5 w-2.5 shrink-0 rounded-xs ${entry.dotClass}`}
               />
-              <span className="flex-1 text-[12.5px] font-medium text-slate-900">
+              <span className="flex-1 text-sm font-medium text-slate-700">
                 {entry.label}
               </span>
-              <span className="text-[12.5px] font-bold text-slate-600 tabular-nums">
+              <span className="text-sm font-semibold text-slate-900 tabular-nums">
                 {entry.pct}% ({entry.count})
               </span>
             </li>

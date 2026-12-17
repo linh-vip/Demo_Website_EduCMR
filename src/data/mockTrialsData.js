@@ -18,8 +18,8 @@ export const ATTENDANCE_STATUS_OPTIONS = [
 
 export const ATTENDANCE_BADGE_CLASSES = {
   "Chờ xác nhận": "border-amber-200 bg-amber-50 text-amber-700",
-  "Đã xác nhận": "border-blue-200 bg-blue-50 text-blue-700",
-  "Đã tham gia": "border-green-200 bg-green-50 text-green-700",
+  "Đã xác nhận": "border-blue-200 bg-blue-50 text-[#2563EB]",
+  "Đã tham gia": "border-emerald-200 bg-emerald-50 text-emerald-700",
   "Vắng mặt": "border-red-200 bg-red-50 text-red-700",
 };
 

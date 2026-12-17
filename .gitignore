@@ -33,3 +33,10 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# QA Reports & Browser Screenshots
+QA_REPORT*.md
+qa_screenshots/
+qa_screenshots_full/
+playwright-report/
+test-results/

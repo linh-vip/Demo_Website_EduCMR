@@ -35,11 +35,11 @@ function getInitials(fullName) {
 function getLogIconAndTone(type) {
   switch (type) {
     case "call":
-      return { icon: PhoneCall, toneClass: "border-blue-200 bg-blue-50 text-blue-600" };
+      return { icon: PhoneCall, toneClass: "border-blue-200 bg-blue-50 text-[#2563EB]" };
     case "trial":
       return {
         icon: CalendarCheck2,
-        toneClass: "border-green-200 bg-green-50 text-green-600",
+        toneClass: "border-emerald-200 bg-emerald-50 text-emerald-600",
       };
     case "assign":
       return {
@@ -135,7 +135,7 @@ export function LeadDetailDrawer({
   return (
     <div className="fixed inset-0 z-[55] flex justify-end">
       <div
-        className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -144,10 +144,10 @@ export function LeadDetailDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-lead-title"
-        className="relative z-10 flex h-full w-full max-w-[560px] flex-col border-l border-slate-200 bg-white shadow-2xl"
+        className="relative z-10 flex h-full w-full max-w-[560px] flex-col rounded-l-2xl border-l border-slate-200 bg-white shadow-2xl"
       >
         {/* Drawer Header */}
-        <div className="flex flex-col gap-3 border-b border-slate-200 bg-white px-5 py-4">
+        <div className="flex flex-col gap-3 border-b border-slate-200 bg-white px-6 py-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <div
@@ -160,18 +160,18 @@ export function LeadDetailDrawer({
                 <div className="flex flex-wrap items-center gap-2">
                   <h2
                     id="drawer-lead-title"
-                    className="truncate text-base font-bold tracking-tight text-slate-900"
+                    className="truncate text-base font-semibold text-slate-800"
                   >
                     {lead.fullName}
                   </h2>
                   <span
-                    className={`inline-flex rounded-md border px-2 py-0.5 text-[11px] font-semibold ${statusClasses}`}
+                    className={`inline-flex rounded-md border px-2 py-0.5 text-xs font-medium ${statusClasses}`}
                   >
                     {lead.status}
                   </span>
                 </div>
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-slate-500">
-                  <span className="font-mono-num inline-flex items-center gap-1 font-medium text-slate-700">
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs font-medium text-slate-500">
+                  <span className="font-mono inline-flex items-center gap-1 text-slate-700 tabular-nums">
                     <Phone className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                     {lead.phone}
                   </span>
@@ -185,7 +185,7 @@ export function LeadDetailDrawer({
               type="button"
               onClick={onClose}
               aria-label="Đóng ngăn kéo hồ sơ"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:h-8 lg:w-8"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
             >
               <X className="h-[18px] w-[18px]" strokeWidth={2} />
             </button>
@@ -195,7 +195,7 @@ export function LeadDetailDrawer({
             <button
               type="button"
               onClick={() => onOpenBookTrial(lead)}
-              className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-3 text-xs font-semibold text-white shadow-xs transition-all hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97]"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-3.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97]"
             >
               <CalendarPlus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               <span>Đặt lịch Học thử / Test</span>
@@ -205,7 +205,7 @@ export function LeadDetailDrawer({
               <button
                 type="button"
                 onClick={() => onOpenAssignLead(lead)}
-                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97]"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
               >
                 <ArrowLeftRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                 <span>Chia / Chuyển Sales</span>
@@ -224,9 +224,9 @@ export function LeadDetailDrawer({
               role="tab"
               aria-selected={activeTab === "profile"}
               onClick={() => setActiveTab("profile")}
-              className={`min-h-8 rounded-md px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "profile"
-                  ? "border border-cyan-200/80 bg-white text-[#2563EB] shadow-xs"
+                  ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -237,14 +237,14 @@ export function LeadDetailDrawer({
               role="tab"
               aria-selected={activeTab === "timeline"}
               onClick={() => setActiveTab("timeline")}
-              className={`inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
+              className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "timeline"
-                  ? "border border-cyan-200/80 bg-white text-[#2563EB] shadow-xs"
+                  ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <span>Nhật ký tư vấn cuộc gọi</span>
-              <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-cyan-50 px-1.5 text-[11px] font-bold text-[#0891B2] tabular-nums">
+              <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-cyan-50 px-1.5 text-xs font-medium text-[#0891B2] tabular-nums">
                 {lead.callLogs?.length || 0}
               </span>
             </button>
@@ -252,14 +252,14 @@ export function LeadDetailDrawer({
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto bg-slate-50/50 p-5">
+        <div className="flex-1 overflow-y-auto bg-slate-50/50 p-6">
           {activeTab === "profile" ? (
             <div className="flex flex-col gap-4">
               {/* Quick Status Update */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <label
                   htmlFor="drawer-lead-status"
-                  className="text-xs font-semibold text-slate-600"
+                  className="text-xs font-medium text-slate-600"
                 >
                   Cập nhật trạng thái tư vấn
                 </label>
@@ -267,7 +267,7 @@ export function LeadDetailDrawer({
                   id="drawer-lead-status"
                   value={lead.status}
                   onChange={(e) => onUpdateStatus(lead.id, e.target.value)}
-                  className="mt-1.5 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-[13px] font-semibold text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 >
                   {LEAD_STATUSES.map((statusOption) => (
                     <option key={statusOption} value={statusOption}>
@@ -278,18 +278,18 @@ export function LeadDetailDrawer({
               </div>
 
               {/* Profile Attributes */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
-                <h3 className="mb-3 text-[13px] font-bold text-slate-900">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h3 className="mb-3 text-base font-semibold text-slate-800">
                   Thông tin đầu vào &amp; Định hướng Webapp
                 </h3>
-                <dl className="grid grid-cols-1 gap-3 text-[13px] sm:grid-cols-2">
+                <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-xs font-medium text-slate-500">Nền tảng hiện tại</dt>
                     <dd className="mt-0.5 font-semibold text-slate-900">{lead.background}</dd>
                   </div>
                   <div>
                     <dt className="text-xs font-medium text-slate-500">Mảng công nghệ</dt>
-                    <dd className="mt-0.5 font-semibold text-blue-700">{lead.trackInterest}</dd>
+                    <dd className="mt-0.5 font-semibold text-[#2563EB]">{lead.trackInterest}</dd>
                   </div>
                   <div>
                     <dt className="text-xs font-medium text-slate-500">Nguồn tiếp nhận</dt>
@@ -325,8 +325,8 @@ export function LeadDetailDrawer({
                   </div>
                   <div className="sm:col-span-2">
                     <dt className="text-xs font-medium text-slate-500">Mục tiêu học tập</dt>
-                    <dd className="mt-0.5 flex items-start gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-800">
-                      <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" strokeWidth={2} aria-hidden="true" />
+                    <dd className="mt-0.5 flex items-start gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-slate-700">
+                      <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]" strokeWidth={2} aria-hidden="true" />
                       <span>{lead.goal}</span>
                     </dd>
                   </div>
@@ -334,35 +334,35 @@ export function LeadDetailDrawer({
               </div>
 
               {/* Trial Booking Card */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-[13px] font-bold text-slate-900">
-                    Lịch Học thử trải nghiệm / Test đầu vào
+                  <h3 className="text-base font-semibold text-slate-800">
+                    Lịch Học thử / Test đầu vào
                   </h3>
                   <button
                     type="button"
                     onClick={() => onOpenBookTrial(lead)}
-                    className="text-xs font-semibold text-blue-600 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600"
+                    className="text-xs font-medium text-[#2563EB] hover:underline focus-visible:outline-2 focus-visible:outline-[#06B6D4]"
                   >
                     {lead.trialBooking ? "Cập nhật lịch" : "+ Đặt lịch ngay"}
                   </button>
                 </div>
 
                 {lead.trialBooking ? (
-                  <div className="mt-2.5 rounded-lg border border-sky-200 bg-sky-50/70 p-3 text-[12.5px]">
-                    <div className="font-bold text-sky-900">
+                  <div className="mt-2.5 rounded-lg border border-cyan-200 bg-cyan-50/70 p-3 text-sm">
+                    <div className="font-semibold text-cyan-900">
                       {lead.trialBooking.sessionType}
                     </div>
-                    <div className="mt-1 font-medium text-sky-800 tabular-nums">
+                    <div className="mt-1 text-xs font-medium text-cyan-800 tabular-nums">
                       Thời gian: {formatDueDateLabel(lead.trialBooking.date)} lúc{" "}
                       {lead.trialBooking.time} &bull; {lead.trialBooking.format}
                     </div>
                     {lead.trialBooking.note && (
-                      <div className="mt-1 text-sky-700">{lead.trialBooking.note}</div>
+                      <div className="mt-1 text-xs text-cyan-700">{lead.trialBooking.note}</div>
                     )}
                   </div>
                 ) : (
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-sm text-slate-600">
                     Học viên chưa có lịch học thử hoặc test tư duy. Bấm &ldquo;Đặt lịch Học thử / Test&rdquo; để xếp lịch và đồng bộ nhắc việc.
                   </p>
                 )}
@@ -373,17 +373,17 @@ export function LeadDetailDrawer({
               {/* Inline Add Call Log Form */}
               <form
                 onSubmit={handleCallLogSubmit}
-                className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4"
+                className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
                 noValidate
               >
-                <div className="flex items-center gap-2 text-[13px] font-bold text-slate-900">
-                  <MessageSquarePlus className="h-4 w-4 text-blue-600" strokeWidth={2} aria-hidden="true" />
+                <div className="flex items-center gap-2 text-base font-semibold text-slate-800">
+                  <MessageSquarePlus className="h-4 w-4 text-[#2563EB]" strokeWidth={2} aria-hidden="true" />
                   <span>Ghi nhận cuộc gọi / tương tác mới</span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="log-outcome" className="text-xs font-semibold text-slate-700">
+                    <label htmlFor="log-outcome" className="text-xs font-medium text-slate-700">
                       Kết quả cuộc gọi
                     </label>
                     <select
@@ -393,7 +393,7 @@ export function LeadDetailDrawer({
                         setOutcome(e.target.value);
                         setError("");
                       }}
-                      className="min-h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     >
                       {CALL_OUTCOME_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -404,14 +404,14 @@ export function LeadDetailDrawer({
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="log-next-status" className="text-xs font-semibold text-slate-700">
+                    <label htmlFor="log-next-status" className="text-xs font-medium text-slate-700">
                       Trạng thái sau cuộc gọi
                     </label>
                     <select
                       id="log-next-status"
                       value={nextStatus}
                       onChange={(e) => setNextStatus(e.target.value)}
-                      className="min-h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     >
                       {LEAD_STATUSES.map((statusOption) => (
                         <option key={statusOption} value={statusOption}>
@@ -423,7 +423,7 @@ export function LeadDetailDrawer({
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label htmlFor="log-note" className="text-xs font-semibold text-slate-700">
+                  <label htmlFor="log-note" className="text-xs font-medium text-slate-700">
                     Nội dung trao đổi chi tiết
                   </label>
                   <textarea
@@ -432,17 +432,19 @@ export function LeadDetailDrawer({
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Ghi chú nhu cầu học viên, mức độ quan tâm học phí hoặc lịch bận..."
-                    className="w-full resize-y rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                    className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                   />
                 </div>
 
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
-                  <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <label htmlFor="lead-log-followup-toggle" className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-800">
                     <input
+                      id="lead-log-followup-toggle"
+                      name="createFollowUp"
                       type="checkbox"
                       checked={createFollowUp}
                       onChange={(e) => setCreateFollowUp(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus-visible:outline-2 focus-visible:outline-blue-600"
+                      className="h-4 w-4 rounded border-slate-300 text-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#06B6D4]"
                     />
                     <span>Thêm vào lịch nhắc công việc</span>
                   </label>
@@ -450,24 +452,30 @@ export function LeadDetailDrawer({
                   {createFollowUp && (
                     <div className="mt-2.5 grid grid-cols-1 gap-2 border-t border-slate-200 pt-2.5 sm:grid-cols-3">
                       <input
+                        id="lead-log-followup-date"
+                        name="followUpDate"
                         type="date"
                         aria-label="Ngày hẹn Follow-up"
                         value={followUpDate}
                         onChange={(e) => setFollowUpDate(e.target.value)}
-                        className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs tabular-nums"
+                        className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                       />
                       <input
+                        id="lead-log-followup-time"
+                        name="followUpTime"
                         type="time"
                         aria-label="Giờ hẹn Follow-up"
                         value={followUpTime}
                         onChange={(e) => setFollowUpTime(e.target.value)}
-                        className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs tabular-nums"
+                        className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                       />
                       <select
+                        id="lead-log-followup-type"
+                        name="followUpType"
                         aria-label="Loại nghiệp vụ Follow-up"
                         value={followUpType}
                         onChange={(e) => setFollowUpType(e.target.value)}
-                        className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs"
+                        className="h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                       >
                         {TASK_TYPE_OPTIONS.map((t) => (
                           <option key={t} value={t}>
@@ -488,7 +496,7 @@ export function LeadDetailDrawer({
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="inline-flex min-h-9 items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-3.5 text-xs font-semibold text-white shadow-xs transition-all hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97]"
+                    className="inline-flex h-9 items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97]"
                   >
                     Lưu nhật ký tư vấn
                   </button>
@@ -496,8 +504,8 @@ export function LeadDetailDrawer({
               </form>
 
               {/* Timeline List */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
-                <h3 className="mb-3 text-[13px] font-bold text-slate-900">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h3 className="mb-3 text-base font-semibold text-slate-800">
                   Lịch sử tương tác &amp; Chăm sóc
                 </h3>
 
@@ -512,15 +520,15 @@ export function LeadDetailDrawer({
                         >
                           <LogIcon className="h-3 w-3" strokeWidth={2} />
                         </span>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-slate-500">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-500">
                           <span className="font-semibold text-slate-700">{log.author}</span>
-                          <span className="font-mono-num">{log.timestamp}</span>
+                          <span className="font-mono tabular-nums">{log.timestamp}</span>
                         </div>
-                        <p className="mt-0.5 text-[13px] font-semibold text-slate-900">
+                        <p className="mt-0.5 text-sm font-semibold text-slate-900">
                           {log.outcome}
                         </p>
                         {log.note && (
-                          <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                          <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
                             {log.note}
                           </p>
                         )}

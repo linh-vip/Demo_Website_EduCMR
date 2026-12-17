@@ -40,7 +40,7 @@ export const TRIAL_FORMATS = [
 ];
 
 export const LEAD_STATUS_BADGE_CLASSES = {
-  "Mới - Chưa gọi": "border-orange-200 bg-orange-50 text-orange-700",
+  "Mới - Chưa gọi": "border-amber-200 bg-amber-50 text-amber-700",
   "Đang tư vấn lộ trình": "border-blue-200 bg-blue-50 text-[#2563EB]",
   "Đã hẹn học thử / Test": "border-cyan-200 bg-cyan-50 text-[#0891B2]",
   "Đã báo giá / Học bổng": "border-amber-200 bg-amber-50 text-amber-700",
@@ -54,7 +54,7 @@ export function getTrackBadgeClass(trackInterest = "") {
     return "border-cyan-200 bg-cyan-50 text-[#0891B2]";
   }
   if (normalized.includes("backend")) {
-    return "border-pink-200 bg-pink-50 text-[#DB2777]";
+    return "border-pink-200 bg-pink-50 text-[#EC4899]";
   }
   return "border-blue-200 bg-blue-50 text-[#2563EB]";
 }
@@ -91,24 +91,24 @@ export const PIPELINE_COLUMNS = [
     status: "Mới - Chưa gọi",
     stageIndex: 0,
     shortTitle: "1. Mới tiếp nhận",
-    accentBorder: "border-t-orange-500",
-    badgeClass: "bg-orange-50 text-orange-700 border-orange-200",
+    accentBorder: "border-t-amber-500",
+    badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
   },
   {
     stage: "consulting",
     status: "Đang tư vấn lộ trình",
     stageIndex: 1,
     shortTitle: "2. Đã tư vấn lộ trình",
-    accentBorder: "border-t-blue-600",
-    badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+    accentBorder: "border-t-[#2563EB]",
+    badgeClass: "bg-blue-50 text-[#2563EB] border-blue-200",
   },
   {
     stage: "trial",
     status: "Đã hẹn học thử / Test",
     stageIndex: 2,
     shortTitle: "3. Học thử & Test đầu vào",
-    accentBorder: "border-t-sky-500",
-    badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
+    accentBorder: "border-t-[#06B6D4]",
+    badgeClass: "bg-cyan-50 text-[#0891B2] border-cyan-200",
   },
   {
     stage: "quote",
@@ -123,8 +123,8 @@ export const PIPELINE_COLUMNS = [
     status: "Chốt nhập học",
     stageIndex: 4,
     shortTitle: "5. Chốt nhập học",
-    accentBorder: "border-t-green-600",
-    badgeClass: "bg-green-50 text-green-700 border-green-200",
+    accentBorder: "border-t-emerald-600",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
 ];
 

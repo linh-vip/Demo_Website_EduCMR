@@ -24,9 +24,9 @@ const TRIAL_STAT_CARDS = [
     label: "Đã tham gia / Đã chấm",
     subtext: "Sẵn sàng xem hoặc chấm điểm",
     icon: CheckCircle2,
-    iconWrapClass: "bg-green-50 text-green-600",
-    activeClass: "border-green-600 ring-2 ring-green-600/15",
-    countClass: "text-green-600",
+    iconWrapClass: "bg-emerald-50 text-emerald-600",
+    activeClass: "border-emerald-600 ring-2 ring-emerald-600/15",
+    countClass: "text-emerald-600",
   },
   {
     key: "Vắng mặt",
@@ -50,7 +50,7 @@ export function TrialSummaryBar({ stats, activeStatusFilter, onSelectStatus }) {
 
   return (
     <section aria-label="Thống kê nhanh lịch học thử và test">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {TRIAL_STAT_CARDS.map((card) => {
           const IconComponent = card.icon;
           const isSelected =
@@ -65,17 +65,17 @@ export function TrialSummaryBar({ stats, activeStatusFilter, onSelectStatus }) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleCardClick(card.key)}
-              className={`flex w-full cursor-pointer flex-col gap-2 rounded-xl border bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-12px_rgba(15,23,42,0.08)] transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.98] lg:px-5 lg:py-[18px] ${
+              className={`flex w-full cursor-pointer flex-col gap-2 rounded-xl border bg-white p-5 text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.98] ${
                 isSelected ? card.activeClass : "border-slate-200"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12.5px] font-semibold text-slate-600">
+                <span className="text-xs font-medium text-slate-600">
                   {card.label}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg ${card.iconWrapClass}`}
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${card.iconWrapClass}`}
                 >
                   <IconComponent className="h-4 w-4" strokeWidth={1.75} />
                 </span>
@@ -87,7 +87,7 @@ export function TrialSummaryBar({ stats, activeStatusFilter, onSelectStatus }) {
                 >
                   {String(countValue).padStart(2, "0")}
                 </span>
-                <span className="text-[11.5px] font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   {card.key !== "all" && isSelected ? "Đang lọc (bấm bỏ)" : card.subtext}
                 </span>
               </div>

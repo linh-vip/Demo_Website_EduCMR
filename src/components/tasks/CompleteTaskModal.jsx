@@ -90,13 +90,13 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
       }}
       className="fixed inset-0 z-[60] flex items-end justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:items-center sm:p-5"
     >
-      <div className="animate-modal-in max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-[18px] py-4">
+      <div className="animate-modal-in max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
           <div>
-            <h2 id="complete-task-title" className="text-[15.5px] font-bold text-slate-900">
+            <h2 id="complete-task-title" className="text-base font-semibold text-slate-800">
               Hoàn thành &amp; Ghi nhận kết quả Follow-up
             </h2>
-            <p className="mt-0.5 text-[12.5px] text-slate-500">
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               {task.studentName} ({task.phone}) &bull; {task.trackInterest}
             </p>
           </div>
@@ -104,14 +104,14 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:h-8 lg:w-8"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 p-[18px]" noValidate>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-[13px] text-slate-600">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6" noValidate>
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-600">
             <span className="font-semibold text-slate-800">{task.taskType}:</span>{" "}
             {task.taskText}
           </div>
@@ -119,7 +119,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="complete-call-outcome"
-              className="text-[12.5px] font-semibold text-slate-900"
+              className="text-xs font-medium text-slate-700"
             >
               Kết quả cuộc gọi / xử lý
             </label>
@@ -127,7 +127,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
               id="complete-call-outcome"
               value={callOutcome}
               onChange={(e) => setCallOutcome(e.target.value)}
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             >
               {CALL_OUTCOME_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -140,7 +140,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="complete-task-note"
-              className="text-[12.5px] font-semibold text-slate-900"
+              className="text-xs font-medium text-slate-700"
             >
               Ghi chú chi tiết trao đổi
             </label>
@@ -151,20 +151,22 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Ví dụ: Học viên quan tâm lộ trình Fullstack buổi tối, hẹn học thử thứ 5..."
-              className="min-h-[80px] w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:text-[13px]"
+              className="min-h-[80px] w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             />
           </div>
 
           {/* Auto-create next follow-up option */}
-          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-            <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-semibold text-slate-900">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+            <label htmlFor="complete-task-next-followup" className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-800">
               <input
+                id="complete-task-next-followup"
+                name="createNextFollowUp"
                 type="checkbox"
                 checked={createNextFollowUp}
                 onChange={(e) => setCreateNextFollowUp(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="h-4 w-4 rounded border-slate-300 text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4]"
               />
-              <CalendarPlus className="h-4 w-4 text-blue-600" strokeWidth={2} aria-hidden="true" />
+              <CalendarPlus className="h-4 w-4 text-[#2563EB]" strokeWidth={2} aria-hidden="true" />
               <span>Đặt lịch hẹn chăm sóc lần tiếp theo</span>
             </label>
 
@@ -173,7 +175,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                 <div className="flex flex-col gap-1">
                   <label
                     htmlFor="next-followup-date"
-                    className="text-xs font-semibold text-slate-700"
+                    className="text-xs font-medium text-slate-700"
                   >
                     Ngày hẹn tiếp theo <span className="text-red-600">*</span>
                   </label>
@@ -185,10 +187,10 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                       setNextDate(e.target.value);
                       setErrors((prev) => ({ ...prev, nextDate: "" }));
                     }}
-                    className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-slate-900 tabular-nums focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                   />
                   {errors.nextDate && (
-                    <span className="text-[11.5px] font-medium text-red-600" aria-live="polite">
+                    <span className="text-xs font-medium text-red-600" aria-live="polite">
                       {errors.nextDate}
                     </span>
                   )}
@@ -197,7 +199,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                 <div className="flex flex-col gap-1">
                   <label
                     htmlFor="next-followup-time"
-                    className="text-xs font-semibold text-slate-700"
+                    className="text-xs font-medium text-slate-700"
                   >
                     Giờ hẹn <span className="text-red-600">*</span>
                   </label>
@@ -209,10 +211,10 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                       setNextTime(e.target.value);
                       setErrors((prev) => ({ ...prev, nextTime: "" }));
                     }}
-                    className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-slate-900 tabular-nums focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                   />
                   {errors.nextTime && (
-                    <span className="text-[11.5px] font-medium text-red-600" aria-live="polite">
+                    <span className="text-xs font-medium text-red-600" aria-live="polite">
                       {errors.nextTime}
                     </span>
                   )}
@@ -221,7 +223,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                 <div className="flex flex-col gap-1 sm:col-span-2">
                   <label
                     htmlFor="next-followup-type"
-                    className="text-xs font-semibold text-slate-700"
+                    className="text-xs font-medium text-slate-700"
                   >
                     Loại nghiệp vụ lần kế tiếp
                   </label>
@@ -229,7 +231,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                     id="next-followup-type"
                     value={nextTaskType}
                     onChange={(e) => setNextTaskType(e.target.value)}
-                    className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                   >
                     {TASK_TYPE_OPTIONS.map((typeOption) => (
                       <option key={typeOption} value={typeOption}>
@@ -242,7 +244,7 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                 <div className="flex flex-col gap-1 sm:col-span-2">
                   <label
                     htmlFor="next-followup-text"
-                    className="text-xs font-semibold text-slate-700"
+                    className="text-xs font-medium text-slate-700"
                   >
                     Nội dung nhắc việc lần kế tiếp
                   </label>
@@ -251,24 +253,24 @@ export function CompleteTaskModal({ task, onClose, onConfirm }) {
                     type="text"
                     value={nextTaskText}
                     onChange={(e) => setNextTaskText(e.target.value)}
-                    className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15"
+                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                   />
                 </div>
               </div>
             )}
           </div>
 
-          <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end sm:gap-2.5">
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-[13.5px] font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] sm:w-auto"
             >
               Đóng
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-green-600 px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 active:scale-[0.97] sm:w-auto"
             >
               <Check className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
               <span>Xác nhận hoàn thành</span>

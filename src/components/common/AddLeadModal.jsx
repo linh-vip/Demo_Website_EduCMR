@@ -89,13 +89,13 @@ export function AddLeadModal() {
       }}
       className="fixed inset-0 z-[60] flex items-end justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:items-center sm:p-5"
     >
-      <div className="animate-modal-in max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-[18px] py-4">
+      <div className="animate-modal-in max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
           <div>
-            <h2 id="add-lead-title" className="text-[15.5px] font-bold text-slate-900">
+            <h2 id="add-lead-title" className="text-base font-semibold text-slate-800">
               Thêm Lead mới &amp; Đặt lịch Follow-up
             </h2>
-            <p className="mt-0.5 text-[12.5px] text-slate-500">
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               Lead mới sẽ tự động thêm vào danh sách ưu tiên hôm nay.
             </p>
           </div>
@@ -103,16 +103,16 @@ export function AddLeadModal() {
             type="button"
             onClick={closeAddLeadModal}
             aria-label="Đóng hộp thoại"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:h-8 lg:w-8"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 p-[18px]" noValidate>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6" noValidate>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lead-name" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="lead-name" className="text-xs font-medium text-slate-700">
                 Họ tên học viên <span className="text-red-600">*</span>
               </label>
               <input
@@ -122,19 +122,19 @@ export function AddLeadModal() {
                 value={form.fullName}
                 onChange={handleChange("fullName")}
                 placeholder="Ví dụ: Nguyễn Minh Anh"
-                className={`min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-[3px] lg:min-h-[38px] lg:text-[13px] ${
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 transition-colors focus:outline-none focus:ring-2 ${
                   errors.fullName
-                    ? "border-red-600 focus-visible:ring-red-600/15"
-                    : "border-slate-300 focus-visible:border-blue-600 focus-visible:ring-blue-600/15"
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
                 }`}
               />
-              <span className="min-h-4 text-[11.5px] font-medium text-red-600" aria-live="polite">
+              <span className="min-h-4 text-xs font-medium text-red-600" aria-live="polite">
                 {errors.fullName || ""}
               </span>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lead-phone" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="lead-phone" className="text-xs font-medium text-slate-700">
                 Số điện thoại <span className="text-red-600">*</span>
               </label>
               <input
@@ -143,26 +143,26 @@ export function AddLeadModal() {
                 value={form.phone}
                 onChange={handleChange("phone")}
                 placeholder="Ví dụ: 0905.112.334"
-                className={`min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-[3px] lg:min-h-[38px] lg:text-[13px] ${
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 tabular-nums transition-colors focus:outline-none focus:ring-2 ${
                   errors.phone
-                    ? "border-red-600 focus-visible:ring-red-600/15"
-                    : "border-slate-300 focus-visible:border-blue-600 focus-visible:ring-blue-600/15"
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
                 }`}
               />
-              <span className="min-h-4 text-[11.5px] font-medium text-red-600" aria-live="polite">
+              <span className="min-h-4 text-xs font-medium text-red-600" aria-live="polite">
                 {errors.phone || ""}
               </span>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lead-background" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="lead-background" className="text-xs font-medium text-slate-700">
                 Nền tảng đầu vào
               </label>
               <select
                 id="lead-background"
                 value={form.background}
                 onChange={handleChange("background")}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               >
                 <option value="Trái ngành">Trái ngành</option>
                 <option value="Sinh viên IT">Sinh viên IT</option>
@@ -171,14 +171,14 @@ export function AddLeadModal() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lead-track" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="lead-track" className="text-xs font-medium text-slate-700">
                 Mảng công nghệ quan tâm
               </label>
               <select
                 id="lead-track"
                 value={form.track}
                 onChange={handleChange("track")}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               >
                 <option value="Fullstack Webapp">Fullstack Webapp</option>
                 <option value="Frontend ReactJS">Frontend ReactJS</option>
@@ -187,7 +187,7 @@ export function AddLeadModal() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lead-time" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="lead-time" className="text-xs font-medium text-slate-700">
                 Giờ hẹn hôm nay <span className="text-red-600">*</span>
               </label>
               <input
@@ -195,26 +195,26 @@ export function AddLeadModal() {
                 type="time"
                 value={form.appointmentTime}
                 onChange={handleChange("appointmentTime")}
-                className={`min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-[3px] lg:min-h-[38px] lg:text-[13px] ${
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 tabular-nums transition-colors focus:outline-none focus:ring-2 ${
                   errors.appointmentTime
-                    ? "border-red-600 focus-visible:ring-red-600/15"
-                    : "border-slate-300 focus-visible:border-blue-600 focus-visible:ring-blue-600/15"
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
                 }`}
               />
-              <span className="min-h-4 text-[11.5px] font-medium text-red-600" aria-live="polite">
+              <span className="min-h-4 text-xs font-medium text-red-600" aria-live="polite">
                 {errors.appointmentTime || ""}
               </span>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lead-priority" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="lead-priority" className="text-xs font-medium text-slate-700">
                 Mức độ ưu tiên
               </label>
               <select
                 id="lead-priority"
                 value={form.priority}
                 onChange={handleChange("priority")}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               >
                 <option value="urgent">Gấp (Chưa gọi lần 1)</option>
                 <option value="normal">Bình thường</option>
@@ -223,7 +223,7 @@ export function AddLeadModal() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="lead-task-note" className="text-[12.5px] font-semibold text-slate-900">
+            <label htmlFor="lead-task-note" className="text-xs font-medium text-slate-700">
               Nội dung cần xử lý
             </label>
             <input
@@ -231,21 +231,21 @@ export function AddLeadModal() {
               type="text"
               value={form.taskNote}
               onChange={handleChange("taskNote")}
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             />
           </div>
 
-          <div className="flex flex-col-reverse gap-2 pt-1.5 sm:flex-row sm:justify-end sm:gap-2.5">
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-2.5">
             <button
               type="button"
               onClick={closeAddLeadModal}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-[13.5px] font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] sm:w-auto"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-[13.5px] font-semibold text-white shadow-sm shadow-blue-500/20 transition-all hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:w-auto"
             >
               Lưu Lead &amp; Tạo lịch nhắc
             </button>

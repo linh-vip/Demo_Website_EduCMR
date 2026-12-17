@@ -14,7 +14,7 @@ export const TUITION_STATUS_OPTIONS = [
 ];
 
 export const TUITION_BADGE_CLASSES = {
-  "Đã hoàn tất": "border-green-200 bg-green-50 text-green-700",
+  "Đã hoàn tất": "border-emerald-200 bg-emerald-50 text-emerald-700",
   "Chờ đóng đợt 2": "border-amber-200 bg-amber-50 text-amber-700",
   "Quá hạn đợt 2": "border-red-200 bg-red-50 text-red-700",
 };

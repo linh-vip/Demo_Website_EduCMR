@@ -16,9 +16,9 @@ const STAT_CARDS = [
     label: "Đang làm đồ án cuối khóa",
     subtext: "Giai đoạn hoàn thiện sản phẩm",
     icon: Award,
-    iconWrapClass: "bg-blue-50 text-blue-600",
-    activeClass: "border-blue-600 ring-2 ring-blue-600/15",
-    countClass: "text-blue-600",
+    iconWrapClass: "bg-blue-50 text-[#2563EB]",
+    activeClass: "border-[#2563EB] ring-2 ring-[#2563EB]/15",
+    countClass: "text-[#2563EB]",
     requiresFinance: false,
   },
   {
@@ -26,9 +26,9 @@ const STAT_CARDS = [
     label: "Cần nhắc học phí đợt 2",
     subtext: "Chờ đóng hoặc quá hạn đợt 2",
     icon: Wallet,
-    iconWrapClass: "bg-orange-50 text-orange-600",
-    activeClass: "border-orange-500 ring-2 ring-orange-500/15",
-    countClass: "text-orange-600",
+    iconWrapClass: "bg-amber-50 text-amber-600",
+    activeClass: "border-amber-500 ring-2 ring-amber-500/15",
+    countClass: "text-amber-600",
     requiresFinance: true,
   },
   {
@@ -36,9 +36,9 @@ const STAT_CARDS = [
     label: "Cơ hội Upsell khóa nâng cao",
     subtext: "Đủ điều kiện học lên Fullstack",
     icon: Sparkles,
-    iconWrapClass: "bg-green-50 text-green-600",
-    activeClass: "border-green-600 ring-2 ring-green-600/15",
-    countClass: "text-green-600",
+    iconWrapClass: "bg-emerald-50 text-emerald-600",
+    activeClass: "border-emerald-600 ring-2 ring-emerald-600/15",
+    countClass: "text-emerald-600",
     requiresFinance: true,
   },
 ];
@@ -64,7 +64,7 @@ export function StudentSummaryStats({
   return (
     <section aria-label="Thống kê nhanh học viên chính thức">
       <div
-        className={`grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 ${
+        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
           visibleCards.length === 4 ? "xl:grid-cols-4" : "xl:grid-cols-2"
         }`}
       >
@@ -79,17 +79,17 @@ export function StudentSummaryStats({
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleToggle(card.key)}
-              className={`flex w-full cursor-pointer flex-col gap-2 rounded-xl border bg-white p-4 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_20px_-12px_rgba(15,23,42,0.08)] transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.98] lg:px-5 lg:py-[18px] ${
+              className={`flex w-full cursor-pointer flex-col gap-2 rounded-xl border bg-white p-5 text-left shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.98] ${
                 isSelected ? card.activeClass : "border-slate-200"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12.5px] font-semibold text-slate-600">
+                <span className="text-xs font-medium text-slate-600">
                   {card.label}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg ${card.iconWrapClass}`}
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${card.iconWrapClass}`}
                 >
                   <IconComponent className="h-4 w-4" strokeWidth={1.75} />
                 </span>
@@ -101,7 +101,7 @@ export function StudentSummaryStats({
                 >
                   {String(countValue).padStart(2, "0")}
                 </span>
-                <span className="text-[11.5px] font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-500">
                   {card.key !== "all" && isSelected ? "Đang lọc (bấm bỏ)" : card.subtext}
                 </span>
               </div>
