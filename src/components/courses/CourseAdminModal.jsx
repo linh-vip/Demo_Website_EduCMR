@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Plus, Save, X } from "lucide-react";
+import { Plus, Save, Trash2, X } from "lucide-react";
 import { LEAD_TRACKS } from "../../data/mockLeadsData";
 import { MENTOR_LIST } from "../../data/mockTrialsData";
 
@@ -18,8 +18,11 @@ export function CourseAdminModal({
   editingCourse = null,
   editingClass = null,
   courses = [],
+  classes = [],
+  canDeleteCourse = false,
   onClose,
   onSaveCourse,
+  onDeleteCourse,
   onSaveClass,
 }) {
   const isEditingCourse = Boolean(editingCourse);
@@ -174,17 +177,17 @@ export function CourseAdminModal({
       }}
       className="fixed inset-0 z-[65] flex items-end justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:items-center sm:p-5"
     >
-      <div className="animate-modal-in max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-[18px] py-4">
+      <div className="animate-modal-in max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
           <div>
-            <h2 id="course-admin-title" className="text-[15.5px] font-bold text-slate-900">
+            <h2 id="course-admin-title" className="text-base font-semibold text-slate-800">
               {isEditingCourse
                 ? "Chỉnh sửa Khóa học Webapp"
                 : isEditingClass
                   ? "Chỉnh sửa Lớp khai giảng"
                   : "Quản trị Khóa học & Mở lớp mới"}
             </h2>
-            <p className="mt-0.5 text-[12.5px] text-slate-500">
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               Quyền Admin / Học vụ — Cập nhật đồng bộ toàn hệ thống EduCRM.
             </p>
           </div>
@@ -192,13 +195,13 @@ export function CourseAdminModal({
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 lg:h-8 lg:w-8"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 p-[18px]" noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6" noValidate>
           {!isEditingCourse && !isEditingClass && (
             <div className="grid grid-cols-2 gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1">
               <button
@@ -207,9 +210,9 @@ export function CourseAdminModal({
                   setEntityType("course");
                   setError("");
                 }}
-                className={`min-h-9 rounded-md text-xs font-semibold transition-colors ${
+                className={`h-9 rounded-md text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                   entityType === "course"
-                    ? "bg-white text-slate-900 shadow-xs"
+                    ? "bg-white font-semibold text-slate-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -221,9 +224,9 @@ export function CourseAdminModal({
                   setEntityType("class");
                   setError("");
                 }}
-                className={`min-h-9 rounded-md text-xs font-semibold transition-colors ${
+                className={`h-9 rounded-md text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                   entityType === "class"
-                    ? "bg-white text-slate-900 shadow-xs"
+                    ? "bg-white font-semibold text-slate-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -233,9 +236,9 @@ export function CourseAdminModal({
           )}
 
           {entityType === "course" ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-crs-code" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-code" className="text-xs font-medium text-slate-700">
                   Mã khóa học <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -245,12 +248,12 @@ export function CourseAdminModal({
                   value={courseForm.code}
                   onChange={(e) => setCourseForm((p) => ({ ...p, code: e.target.value }))}
                   placeholder="VD: NEXT-PRO"
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-crs-track" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-track" className="text-xs font-medium text-slate-700">
                   Mảng công nghệ
                 </label>
                 <select
@@ -259,7 +262,7 @@ export function CourseAdminModal({
                   onChange={(e) =>
                     setCourseForm((p) => ({ ...p, trackInterest: e.target.value }))
                   }
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 >
                   {LEAD_TRACKS.map((track) => (
                     <option key={track} value={track}>
@@ -270,7 +273,7 @@ export function CourseAdminModal({
               </div>
 
               <div className="flex flex-col gap-1 sm:col-span-2">
-                <label htmlFor="admin-crs-title" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-title" className="text-xs font-medium text-slate-700">
                   Tên khóa học <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -279,12 +282,12 @@ export function CourseAdminModal({
                   value={courseForm.title}
                   onChange={(e) => setCourseForm((p) => ({ ...p, title: e.target.value }))}
                   placeholder="VD: Next.js 15 & Fullstack Production"
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-crs-duration" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-duration" className="text-xs font-medium text-slate-700">
                   Thời lượng
                 </label>
                 <input
@@ -294,29 +297,29 @@ export function CourseAdminModal({
                   onChange={(e) =>
                     setCourseForm((p) => ({ ...p, durationLabel: e.target.value }))
                   }
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-crs-tuition" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-tuition" className="text-xs font-medium text-slate-700">
                   Học phí (VNĐ)
                 </label>
                 <input
                   id="admin-crs-tuition"
                   type="number"
                   min={0}
-                  step={500000}
+                  step={1000}
                   value={courseForm.tuition}
                   onChange={(e) =>
                     setCourseForm((p) => ({ ...p, tuition: Number(e.target.value) }))
                   }
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px] tabular-nums"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1 sm:col-span-2">
-                <label htmlFor="admin-crs-tags" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-tags" className="text-xs font-medium text-slate-700">
                   Công nghệ chính (ngăn cách dấu phẩy)
                 </label>
                 <input
@@ -324,12 +327,12 @@ export function CourseAdminModal({
                   type="text"
                   value={courseForm.techTags}
                   onChange={(e) => setCourseForm((p) => ({ ...p, techTags: e.target.value }))}
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1 sm:col-span-2">
-                <label htmlFor="admin-crs-audience" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-audience" className="text-xs font-medium text-slate-700">
                   Đối tượng mục tiêu
                 </label>
                 <input
@@ -340,12 +343,12 @@ export function CourseAdminModal({
                     setCourseForm((p) => ({ ...p, targetAudience: e.target.value }))
                   }
                   placeholder="Mô tả ngắn đối tượng học viên phù hợp..."
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1 sm:col-span-2">
-                <label htmlFor="admin-crs-capstone" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-crs-capstone" className="text-xs font-medium text-slate-700">
                   Đồ án đầu ra
                 </label>
                 <input
@@ -356,14 +359,14 @@ export function CourseAdminModal({
                     setCourseForm((p) => ({ ...p, capstoneOutput: e.target.value }))
                   }
                   placeholder="Sản phẩm Webapp học viên đạt được sau khóa..."
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-code" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-code" className="text-xs font-medium text-slate-700">
                   Mã lớp khai giảng <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -373,19 +376,19 @@ export function CourseAdminModal({
                   value={classForm.classCode}
                   onChange={(e) => setClassForm((p) => ({ ...p, classCode: e.target.value }))}
                   placeholder="VD: FS-K37"
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-course" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-course" className="text-xs font-medium text-slate-700">
                   Thuộc khóa học
                 </label>
                 <select
                   id="admin-cls-course"
                   value={classForm.courseId}
                   onChange={(e) => setClassForm((p) => ({ ...p, courseId: e.target.value }))}
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 >
                   {courses.map((crs) => (
                     <option key={crs.id} value={crs.id}>
@@ -396,7 +399,7 @@ export function CourseAdminModal({
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-start" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-start" className="text-xs font-medium text-slate-700">
                   Ngày khai giảng <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -405,12 +408,12 @@ export function CourseAdminModal({
                   value={classForm.startDate}
                   onChange={(e) => setClassForm((p) => ({ ...p, startDate: e.target.value }))}
                   placeholder="DD/MM/YYYY"
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px] tabular-nums"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-schedule" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-schedule" className="text-xs font-medium text-slate-700">
                   Lịch học hàng tuần
                 </label>
                 <input
@@ -418,19 +421,19 @@ export function CourseAdminModal({
                   type="text"
                   value={classForm.schedule}
                   onChange={(e) => setClassForm((p) => ({ ...p, schedule: e.target.value }))}
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-format" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-format" className="text-xs font-medium text-slate-700">
                   Hình thức học
                 </label>
                 <select
                   id="admin-cls-format"
                   value={classForm.format}
                   onChange={(e) => setClassForm((p) => ({ ...p, format: e.target.value }))}
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 >
                   {CLASS_FORMATS.map((fmt) => (
                     <option key={fmt} value={fmt}>
@@ -441,14 +444,14 @@ export function CourseAdminModal({
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-mentor" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-mentor" className="text-xs font-medium text-slate-700">
                   Mentor phụ trách
                 </label>
                 <select
                   id="admin-cls-mentor"
                   value={classForm.mentorName}
                   onChange={(e) => setClassForm((p) => ({ ...p, mentorName: e.target.value }))}
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 >
                   {MENTOR_LIST.map((m) => (
                     <option key={m} value={m}>
@@ -459,7 +462,7 @@ export function CourseAdminModal({
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-max" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-max" className="text-xs font-medium text-slate-700">
                   Sĩ số tối đa
                 </label>
                 <input
@@ -470,12 +473,12 @@ export function CourseAdminModal({
                   onChange={(e) =>
                     setClassForm((p) => ({ ...p, maxSeats: Number(e.target.value) }))
                   }
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px] tabular-nums"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label htmlFor="admin-cls-enrolled" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-enrolled" className="text-xs font-medium text-slate-700">
                   Đã đăng ký
                 </label>
                 <input
@@ -486,19 +489,19 @@ export function CourseAdminModal({
                   onChange={(e) =>
                     setClassForm((p) => ({ ...p, enrolledSeats: Number(e.target.value) }))
                   }
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px] tabular-nums"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1 sm:col-span-2">
-                <label htmlFor="admin-cls-status" className="text-xs font-semibold text-slate-900">
+                <label htmlFor="admin-cls-status" className="text-xs font-medium text-slate-700">
                   Trạng thái lớp
                 </label>
                 <select
                   id="admin-cls-status"
                   value={classForm.status}
                   onChange={(e) => setClassForm((p) => ({ ...p, status: e.target.value }))}
-                  className="min-h-10 rounded-lg border border-slate-300 px-3 text-[13px]"
+                  className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 >
                   {CLASS_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -516,27 +519,62 @@ export function CourseAdminModal({
             </p>
           )}
 
-          <div className="flex flex-col-reverse gap-2 pt-1.5 sm:flex-row sm:justify-end sm:gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-900 hover:bg-slate-100"
-            >
-              Hủy
-            </button>
-            <button
-              type="submit"
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-xs font-semibold text-white shadow-xs transition-all hover:from-[#1D4ED8] hover:to-[#0369A1] active:scale-[0.97]"
-            >
-              {isEditingCourse || isEditingClass ? (
-                <Save className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-              ) : (
-                <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-              )}
-              <span>
-                {isEditingCourse || isEditingClass ? "Lưu thay đổi" : "Xác nhận tạo mới"}
-              </span>
-            </button>
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-2.5">
+            {isEditingCourse && canDeleteCourse && onDeleteCourse ? (
+              (() => {
+                const hasActiveClass = classes.some(
+                  (cls) =>
+                    cls.courseId === editingCourse.id &&
+                    (cls.status === "Đang học" || cls.enrolledSeats > 0)
+                );
+                return (
+                  <button
+                    type="button"
+                    disabled={hasActiveClass}
+                    title={
+                      hasActiveClass
+                        ? "Khóa học đang có lớp hoạt động hoặc học viên đã đăng ký"
+                        : "Xóa khóa học chưa có lớp đang học"
+                    }
+                    onClick={() => {
+                      const deleted = onDeleteCourse(editingCourse.id);
+                      if (deleted !== false) {
+                        onClose();
+                      }
+                    }}
+                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-pink-200 bg-pink-50 px-3.5 text-sm font-medium text-[#EC4899] transition-colors hover:bg-[#EC4899] hover:text-white focus-visible:outline-2 focus-visible:outline-[#EC4899] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                    <span>Xóa khóa học</span>
+                  </button>
+                );
+              })()
+            ) : (
+              <span />
+            )}
+
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:gap-2.5">
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-[#2563EB] active:scale-[0.97]"
+              >
+                {isEditingCourse || isEditingClass ? (
+                  <Save className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                )}
+                <span>
+                  {isEditingCourse || isEditingClass ? "Lưu thay đổi" : "Xác nhận tạo mới"}
+                </span>
+              </button>
+            </div>
           </div>
         </form>
       </div>

@@ -14,7 +14,7 @@ import {
 import { NavLink } from "react-router-dom";
 import { BrandLogo } from "../common/BrandLogo";
 import { useRole } from "../../context/RoleContext";
-import { NAV_ITEMS } from "../../data/mockDashboardData";
+import { NAV_ITEMS, ROLE_OPTIONS } from "../../data/mockDashboardData";
 
 const ICON_MAP = {
   LayoutDashboard,
@@ -29,15 +29,23 @@ const ICON_MAP = {
 };
 
 export function Sidebar({ isOpen, onClose }) {
-  const { activeRoleData, pendingTasksCount, canAccess } = useRole();
+  const { currentRole, activeRoleData, pendingTasksCount, switchRole, canAccess } = useRole();
 
-  const visibleItems = NAV_ITEMS.filter((item) => canAccess(item.allowedRoles));
+  const visibleItems = NAV_ITEMS.filter((item) => {
+    if (item.id === "settings") {
+      return currentRole === "admin";
+    }
+    if (item.id === "reports") {
+      return currentRole === "manager" || currentRole === "admin";
+    }
+    return canAccess(item.allowedRoles);
+  });
 
   return (
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -74,7 +82,7 @@ export function Sidebar({ isOpen, onClose }) {
                     to={item.path}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `group flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-[13.5px] font-medium leading-snug transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] lg:min-h-[38px] lg:px-2.5 lg:py-2 lg:text-[13px] ${
+                      `group flex min-h-10 items-center gap-2.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
                         isActive
                           ? "border-[#06B6D4]/40 bg-gradient-to-r from-[#2563EB]/25 to-[#06B6D4]/15 font-semibold text-white"
                           : "border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-white"
@@ -94,7 +102,7 @@ export function Sidebar({ isOpen, onClose }) {
                         {item.showTaskBadge && (
                           <span
                             aria-label="Số việc chưa xong"
-                            className={`inline-flex h-5 min-w-[22px] items-center justify-center rounded-full px-1.5 text-[11px] font-bold text-white tabular-nums ${
+                            className={`inline-flex h-5 min-w-[22px] items-center justify-center rounded-full px-1.5 text-xs font-medium text-white tabular-nums ${
                               pendingTasksCount === 0 ? "bg-emerald-600" : "bg-[#EC4899]"
                             }`}
                           >
@@ -110,14 +118,14 @@ export function Sidebar({ isOpen, onClose }) {
           </ul>
         </nav>
 
-        <div className="border-t border-slate-800/80 p-3">
-          <div className="rounded-lg border border-slate-700/70 bg-slate-800/80 px-3 py-2.5">
+        <div className="mt-auto flex flex-col gap-2.5 border-t border-slate-800/80 p-3">
+          <div className="rounded-xl border border-slate-700/70 bg-slate-800/80 px-3 py-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-200">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
                 <TrendingUp className="h-3.5 w-3.5 text-[#38BDF8]" strokeWidth={2} aria-hidden="true" />
                 KPI Tháng 12
               </span>
-              <span className="text-[11.5px] font-bold text-[#38BDF8] tabular-nums">
+              <span className="text-xs font-semibold text-[#38BDF8] tabular-nums">
                 {activeRoleData.kpi?.revenueProgress ?? 84}%
               </span>
             </div>
@@ -134,10 +142,37 @@ export function Sidebar({ isOpen, onClose }) {
                 style={{ width: `${Math.min(100, activeRoleData.kpi?.revenueProgress ?? 84)}%` }}
               />
             </div>
-            <p className="mt-2 text-[10.5px] font-medium text-slate-400">
-              EduCRM • Hệ thống Quản lý Đào tạo
-            </p>
           </div>
+
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="account-role-select"
+              className="text-[11px] font-medium text-slate-400"
+            >
+              Vai trò
+            </label>
+            <select
+              id="account-role-select"
+              value={currentRole}
+              onChange={(e) => switchRole(e.target.value)}
+              aria-label="Chuyển đổi vai trò tài khoản"
+              className="w-full cursor-pointer rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-2 text-xs font-medium text-slate-100 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+            >
+              {ROLE_OPTIONS.map((option) => (
+                <option
+                  key={option.value}
+                  value={option.value}
+                  className="bg-slate-900 text-slate-100"
+                >
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <p className="px-0.5 text-[11px] font-medium text-slate-400">
+            EduCRM &bull; Hệ thống Quản lý Đào tạo
+          </p>
         </div>
       </aside>
     </>

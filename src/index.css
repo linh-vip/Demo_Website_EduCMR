@@ -1,33 +1,44 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
-  }
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
+@layer base {
   html,
   body {
     margin: 0;
     padding: 0;
     min-height: 100%;
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.5;
-    color: #0f172a;
     background-color: #f8fafc;
+    color: #0f172a;
     -webkit-font-smoothing: antialiased;
   }
-}
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+  /* Lightweight custom scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
 
-.font-mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
 }
 
 @keyframes modalSlideUp {
@@ -53,11 +64,11 @@
 }
 
 .animate-modal-in {
-  animation: modalSlideUp 200ms var(--ease-out-expo) forwards;
+  animation: modalSlideUp 200ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 .animate-toast-in {
-  animation: toastIn 180ms var(--ease-out-expo) forwards;
+  animation: toastIn 180ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -187,15 +187,15 @@ export function ScheduleTrialModal({
       }}
       className="fixed inset-0 z-[65] flex items-end justify-center bg-slate-900/50 p-3 backdrop-blur-xs sm:items-center sm:p-5"
     >
-      <div className="animate-modal-in max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-[18px] py-4">
+      <div className="animate-modal-in max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-6 py-4">
           <div>
-            <h2 id="schedule-trial-title" className="text-[15.5px] font-bold text-slate-900">
+            <h2 id="schedule-trial-title" className="text-base font-semibold text-slate-800">
               {isReschedule
                 ? "Dời lịch Học thử / Test đầu vào"
                 : "Đăng ký Lớp học thử trải nghiệm & Test đầu vào"}
             </h2>
-            <p className="mt-0.5 text-[12.5px] text-slate-500">
+            <p className="mt-0.5 text-xs font-medium text-slate-500">
               {isReschedule
                 ? `${rescheduleTarget.studentName} (${rescheduleTarget.phone})`
                 : "Lịch mới sẽ tự động đồng bộ sang Lead, Lịch nhắc việc và KPI."}
@@ -205,18 +205,18 @@ export function ScheduleTrialModal({
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:h-8 lg:w-8"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
           >
             <X className="h-[18px] w-[18px]" strokeWidth={2} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 p-[18px]" noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6" noValidate>
           {!isReschedule && (
             <>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="trial-category" className="text-[12.5px] font-semibold text-slate-900">
+                  <label htmlFor="trial-category" className="text-xs font-medium text-slate-700">
                     Phân loại lịch hẹn
                   </label>
                   <select
@@ -224,7 +224,7 @@ export function ScheduleTrialModal({
                     id="trial-category"
                     value={category}
                     onChange={(e) => handleCategoryChange(e.target.value)}
-                    className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                   >
                     {TRIAL_CATEGORIES.map((cat) => (
                       <option key={cat.key} value={cat.key}>
@@ -236,14 +236,14 @@ export function ScheduleTrialModal({
 
                 {hasAvailableLeads && (
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="trial-lead-select" className="text-[12.5px] font-semibold text-slate-900">
+                    <label htmlFor="trial-lead-select" className="text-xs font-medium text-slate-700">
                       Chọn học viên (Lead)
                     </label>
                     <select
                       id="trial-lead-select"
                       value={leadId}
                       onChange={(e) => handleLeadSelectChange(e.target.value)}
-                      className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                      className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     >
                       {leads.map((lead) => (
                         <option key={lead.id} value={lead.id}>
@@ -257,9 +257,9 @@ export function ScheduleTrialModal({
               </div>
 
               {usingManualStudent && (
-                <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:grid-cols-2">
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="trial-manual-name" className="text-xs font-semibold text-slate-800">
+                    <label htmlFor="trial-manual-name" className="text-xs font-medium text-slate-700">
                       Họ tên học viên <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -271,17 +271,17 @@ export function ScheduleTrialModal({
                         setErrors((prev) => ({ ...prev, studentName: "" }));
                       }}
                       placeholder="Ví dụ: Nguyễn Minh Anh"
-                      className="min-h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-[13px]"
+                      className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     />
                     {errors.studentName && (
-                      <span className="text-[11px] font-medium text-red-600" aria-live="polite">
+                      <span className="text-xs font-medium text-red-600" aria-live="polite">
                         {errors.studentName}
                       </span>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="trial-manual-phone" className="text-xs font-semibold text-slate-800">
+                    <label htmlFor="trial-manual-phone" className="text-xs font-medium text-slate-700">
                       Số điện thoại <span className="text-red-600">*</span>
                     </label>
                     <input
@@ -293,24 +293,24 @@ export function ScheduleTrialModal({
                         setErrors((prev) => ({ ...prev, phone: "" }));
                       }}
                       placeholder="0905.112.334"
-                      className="min-h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-[13px] tabular-nums"
+                      className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     />
                     {errors.phone && (
-                      <span className="text-[11px] font-medium text-red-600" aria-live="polite">
+                      <span className="text-xs font-medium text-red-600" aria-live="polite">
                         {errors.phone}
                       </span>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="trial-manual-bg" className="text-xs font-semibold text-slate-800">
+                    <label htmlFor="trial-manual-bg" className="text-xs font-medium text-slate-700">
                       Nền tảng
                     </label>
                     <select
                       id="trial-manual-bg"
                       value={background}
                       onChange={(e) => setBackground(e.target.value)}
-                      className="min-h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-[13px]"
+                      className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     >
                       {LEAD_BACKGROUNDS.map((bg) => (
                         <option key={bg} value={bg}>
@@ -321,14 +321,14 @@ export function ScheduleTrialModal({
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="trial-manual-track" className="text-xs font-semibold text-slate-800">
+                    <label htmlFor="trial-manual-track" className="text-xs font-medium text-slate-700">
                       Mảng Webapp
                     </label>
                     <select
                       id="trial-manual-track"
                       value={trackInterest}
                       onChange={(e) => setTrackInterest(e.target.value)}
-                      className="min-h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-[13px]"
+                      className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                     >
                       {LEAD_TRACKS.map((track) => (
                         <option key={track} value={track}>
@@ -341,7 +341,7 @@ export function ScheduleTrialModal({
               )}
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="trial-session-title" className="text-[12.5px] font-semibold text-slate-900">
+                <label htmlFor="trial-session-title" className="text-xs font-medium text-slate-700">
                   Tên buổi học thử / Bài test <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -352,10 +352,10 @@ export function ScheduleTrialModal({
                     setSessionTitle(e.target.value);
                     setErrors((prev) => ({ ...prev, sessionTitle: "" }));
                   }}
-                  className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                  className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
                 />
                 {errors.sessionTitle && (
-                  <span className="text-[11.5px] font-medium text-red-600" aria-live="polite">
+                  <span className="text-xs font-medium text-red-600" aria-live="polite">
                     {errors.sessionTitle}
                   </span>
                 )}
@@ -363,9 +363,9 @@ export function ScheduleTrialModal({
             </>
           )}
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="trial-date-input" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="trial-date-input" className="text-xs font-medium text-slate-700">
                 Ngày tham gia <span className="text-red-600">*</span>
               </label>
               <input
@@ -377,17 +377,17 @@ export function ScheduleTrialModal({
                   setDate(e.target.value);
                   setErrors((prev) => ({ ...prev, date: "" }));
                 }}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 tabular-nums focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               />
               {errors.date && (
-                <span className="text-[11.5px] font-medium text-red-600" aria-live="polite">
+                <span className="text-xs font-medium text-red-600" aria-live="polite">
                   {errors.date}
                 </span>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="trial-time-input" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="trial-time-input" className="text-xs font-medium text-slate-700">
                 Giờ bắt đầu <span className="text-red-600">*</span>
               </label>
               <input
@@ -398,24 +398,24 @@ export function ScheduleTrialModal({
                   setTime(e.target.value);
                   setErrors((prev) => ({ ...prev, time: "" }));
                 }}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 tabular-nums focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               />
               {errors.time && (
-                <span className="text-[11.5px] font-medium text-red-600" aria-live="polite">
+                <span className="text-xs font-medium text-red-600" aria-live="polite">
                   {errors.time}
                 </span>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="trial-format-select" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="trial-format-select" className="text-xs font-medium text-slate-700">
                 Hình thức
               </label>
               <select
                 id="trial-format-select"
                 value={format}
                 onChange={(e) => setFormat(e.target.value)}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               >
                 {TRIAL_FORMAT_OPTIONS.map((fmt) => (
                   <option key={fmt} value={fmt}>
@@ -426,14 +426,14 @@ export function ScheduleTrialModal({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="trial-mentor-select" className="text-[12.5px] font-semibold text-slate-900">
+              <label htmlFor="trial-mentor-select" className="text-xs font-medium text-slate-700">
                 Mentor phụ trách
               </label>
               <select
                 id="trial-mentor-select"
                 value={mentorName}
                 onChange={(e) => setMentorName(e.target.value)}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
               >
                 {MENTOR_LIST.map((mentor) => (
                   <option key={mentor} value={mentor}>
@@ -445,7 +445,7 @@ export function ScheduleTrialModal({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="trial-meeting-link" className="text-[12.5px] font-semibold text-slate-900">
+            <label htmlFor="trial-meeting-link" className="text-xs font-medium text-slate-700">
               Link Google Meet / Phòng học Offline
             </label>
             <input
@@ -454,21 +454,21 @@ export function ScheduleTrialModal({
               value={meetingLink}
               onChange={(e) => setMeetingLink(e.target.value)}
               placeholder="https://meet.google.com/..."
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-600/15 lg:min-h-[38px] lg:text-[13px]"
+              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             />
           </div>
 
-          <div className="flex flex-col-reverse gap-2 pt-1.5 sm:flex-row sm:justify-end sm:gap-2.5">
+          <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-[13.5px] font-semibold text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] sm:w-auto"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-[13.5px] font-semibold text-white shadow-sm shadow-blue-500/20 transition-all hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:w-auto lg:min-h-9 lg:text-[13px]"
+              className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:w-auto"
             >
               <CalendarPlus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span>{isReschedule ? "Lưu lịch hẹn mới" : "Đăng ký lịch hẹn"}</span>

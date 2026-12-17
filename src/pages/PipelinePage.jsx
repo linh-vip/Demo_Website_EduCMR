@@ -146,10 +146,10 @@ export function PipelinePage() {
     <>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-slate-900">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">
             Phễu tuyển sinh Kanban (5 giai đoạn Webapp)
           </h2>
-          <p className="mt-0.5 text-[13px] text-slate-500">
+          <p className="mt-0.5 text-sm text-slate-600">
             {canManageTeam
               ? `Theo dõi toàn bộ phễu chuyển đổi đội ngũ Sales (${filteredPipelineDeals.length} cơ hội)`
               : `Phễu chuyển đổi cá nhân của ${activeRoleData.userName} (${filteredPipelineDeals.length} cơ hội)`}
@@ -159,7 +159,7 @@ export function PipelinePage() {
         <button
           type="button"
           onClick={openAddLeadModal}
-          className="inline-flex min-h-11 items-center justify-center gap-1.5 self-start rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-[13.5px] font-semibold text-white shadow-sm shadow-blue-500/20 transition-all duration-150 hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:self-auto lg:h-9 lg:min-h-9 lg:text-[13px]"
+          className="inline-flex h-10 items-center justify-center gap-1.5 self-start rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:self-auto"
         >
           <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Thêm Lead mới</span>

@@ -110,27 +110,27 @@ export function KanbanBoard({
               onDragOver={(e) => handleColumnDragOver(e, column.stage)}
               onDragLeave={(e) => handleColumnDragLeave(e, column.stage)}
               onDrop={(e) => handleColumnDrop(e, column.stage)}
-              className={`flex w-full flex-col rounded-xl border border-t-[3px] bg-slate-100/75 transition-colors duration-150 md:w-[276px] md:shrink-0 xl:min-w-0 xl:flex-1 ${
+              className={`flex w-full flex-col rounded-xl border border-t-[3px] bg-slate-100/75 shadow-sm transition-colors duration-150 md:w-[276px] md:shrink-0 xl:min-w-0 xl:flex-1 ${
                 column.accentBorder
               } ${
                 isHovered
-                  ? "border-blue-500 bg-blue-50/50 ring-2 ring-blue-500/25"
+                  ? "border-[#06B6D4] bg-cyan-50/40 ring-2 ring-[#06B6D4]/25"
                   : "border-slate-200"
               }`}
             >
               {/* Column Header */}
-              <div className="flex flex-col gap-1 border-b border-slate-200/80 bg-white/80 px-3.5 py-3">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="truncate text-[13px] font-bold text-slate-900">
+              <div className="flex flex-col gap-1 border-b border-slate-200/80 bg-white px-3 py-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-xs font-semibold leading-snug text-slate-800">
                     {column.shortTitle}
                   </h3>
                   <span
-                    className={`inline-flex h-5 min-w-6 items-center justify-center rounded-full border px-1.5 text-[11px] font-bold tabular-nums ${column.badgeClass}`}
+                    className={`inline-flex h-5 min-w-6 items-center justify-center rounded-full border px-1.5 text-xs font-medium tabular-nums ${column.badgeClass}`}
                   >
                     {columnLeads.length}
                   </span>
                 </div>
-                <div className="text-[11.5px] font-semibold text-slate-500 tabular-nums">
+                <div className="text-xs font-medium text-slate-500 tabular-nums">
                   {formatVnd(columnTotal)}
                 </div>
               </div>

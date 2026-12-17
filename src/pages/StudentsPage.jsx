@@ -129,10 +129,10 @@ export function StudentsPage() {
     <>
       <section className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-slate-900">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">
             Quản lý Học viên chính thức &amp; Hồ sơ 360°
           </h2>
-          <p className="mt-0.5 text-[13px] text-slate-500">
+          <p className="mt-0.5 text-sm text-slate-600">
             {canViewFinance
               ? `Theo dõi tiến độ học phần, học phí 2 đợt và cơ hội nâng cao (${allStudents.length} học viên)`
               : `Chế độ ${activeRoleData.roleLabel}: Theo dõi tiến độ học phần và chấm đồ án cuối khóa (${allStudents.length} học viên)`}

@@ -154,10 +154,10 @@ export function TrialAssessmentsPage() {
     <>
       <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-slate-900">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900">
             Quản lý Lớp học thử trải nghiệm &amp; Test đầu vào
           </h2>
-          <p className="mt-0.5 text-[13px] text-slate-500">
+          <p className="mt-0.5 text-sm text-slate-600">
             {canGrade
               ? `Chế độ ${activeRoleData.roleLabel}: Được phép chấm điểm & cập nhật phiếu đánh giá đầu vào`
               : `Chế độ ${activeRoleData.roleLabel}: Theo dõi lịch hẹn, xác nhận tham gia & xem phiếu đánh giá`}
@@ -173,7 +173,7 @@ export function TrialAssessmentsPage() {
               targetTrial: null,
             })
           }
-          className="inline-flex min-h-11 items-center justify-center gap-1.5 self-start rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0284C7] px-4 text-[13.5px] font-semibold text-white shadow-sm shadow-blue-500/20 transition-all duration-150 hover:from-[#1D4ED8] hover:to-[#0369A1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:self-auto lg:h-9 lg:min-h-9 lg:text-[13px]"
+          className="inline-flex h-10 items-center justify-center gap-1.5 self-start rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] sm:self-auto"
         >
           <CalendarPlus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>Đăng ký Học thử / Test</span>
@@ -198,15 +198,15 @@ export function TrialAssessmentsPage() {
                 setActiveCategory(tab.key);
                 setStatusFilter("all");
               }}
-              className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#2563EB] lg:min-h-9 lg:py-1.5 ${
+              className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 isSelected
-                  ? "border border-cyan-200/80 bg-white text-[#2563EB] shadow-xs"
+                  ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <span>{tab.label}</span>
               <span
-                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums ${
+                className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium tabular-nums ${
                   isSelected
                     ? "bg-cyan-50 text-[#0891B2]"
                     : "bg-slate-200/80 text-slate-600"
@@ -273,6 +273,7 @@ export function TrialAssessmentsPage() {
       <AssessmentResultModal
         trial={activeAssessmentTrial}
         canGrade={canGrade}
+        isAdmin={currentRole === "admin"}
         canMoveToQuote={currentRole !== "mentor"}
         onClose={() => setAssessmentTrialId(null)}
         onSubmitGrade={submitTrialAssessment}
