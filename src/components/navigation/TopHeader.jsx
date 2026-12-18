@@ -64,7 +64,11 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
   };
 
   return (
-    <header className="sticky top-0 z-20 flex flex-col gap-2.5 border-b border-slate-200 bg-white px-4 py-3 lg:min-h-16 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-4 lg:gap-y-2.5 lg:px-6 lg:py-2.5 2xl:flex-nowrap">
+    <header
+      className={`sticky top-0 flex flex-col gap-2.5 border-b border-slate-200 bg-white px-4 py-3 lg:min-h-16 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-4 lg:gap-y-2.5 lg:px-6 lg:py-2.5 xl:flex-nowrap ${
+        isMenuOpen ? "z-[45]" : "z-20"
+      }`}
+    >
       <div className="flex min-w-0 items-center gap-2.5">
         <button
           type="button"
@@ -72,7 +76,7 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
           aria-label="Mở menu điều hướng"
           aria-controls="app-sidebar"
           aria-expanded={isSidebarOpen}
-          className="-ml-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.97] lg:hidden"
+          className="-ml-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] lg:hidden"
         >
           <Menu className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
         </button>
@@ -88,7 +92,7 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:gap-2.5">
-        <div className="relative w-full sm:flex-1 sm:basis-[220px] lg:w-[210px] lg:flex-none xl:w-[230px]">
+        <div className="relative w-full sm:flex-1 sm:basis-[220px] lg:w-[190px] lg:flex-none xl:w-[230px]">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
             strokeWidth={1.75}
@@ -129,7 +133,7 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
           </button>
         )}
 
-        <div ref={menuContainerRef} className="relative">
+        <div ref={menuContainerRef} className="relative ml-auto sm:ml-0">
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -156,8 +160,8 @@ export function TopHeader({ isSidebarOpen, onOpenSidebar }) {
               {activeRoleData.userName} [{activeRoleData.roleLabel}]
             </span>
             <ChevronDown
-              className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${
-                isMenuOpen ? "rotate-180 text-[#2563EB]" : ""
+              className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                isMenuOpen ? "rotate-180 text-[#2563EB]" : "text-slate-400"
               }`}
               strokeWidth={2}
               aria-hidden="true"

@@ -198,10 +198,10 @@ export function TrialAssessmentsPage() {
                 setActiveCategory(tab.key);
                 setStatusFilter("all");
               }}
-              className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+              className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 isSelected
                   ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:text-slate-900"
               }`}
             >
               <span>{tab.label}</span>

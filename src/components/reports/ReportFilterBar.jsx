@@ -31,7 +31,7 @@ export function ReportFilterBar({
             name="reportPeriod"
             value={selectedPeriod}
             onChange={(e) => onChangePeriod(e.target.value)}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition-colors focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+            className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition-colors focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
           >
             {REPORT_PERIOD_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -54,7 +54,7 @@ export function ReportFilterBar({
             name="reportTrack"
             value={selectedTrack}
             onChange={(e) => onChangeTrack(e.target.value)}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition-colors focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+            className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition-colors focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
           >
             {REPORT_TRACK_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -68,7 +68,7 @@ export function ReportFilterBar({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
           >
             <RotateCcw className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             <span>Mặc định T12/2026</span>
@@ -81,7 +81,7 @@ export function ReportFilterBar({
           type="button"
           onClick={onExportExcel}
           disabled={isExporting}
-          className="inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
         >
           <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>{isExporting ? "Đang xuất tệp..." : "Xuất báo cáo Excel"}</span>

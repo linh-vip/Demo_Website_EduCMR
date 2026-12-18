@@ -131,7 +131,7 @@ export function AssessmentResultModal({
             /* GRADING MODE (Mentor & Admin) */
             <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
               {isAdmin && existingAssessment?.graded && (
-                <div className="rounded-lg border border-pink-200 bg-pink-50/75 px-3 py-2 text-xs font-medium text-[#EC4899]">
+                <div className="rounded-lg border border-pink-200 bg-pink-50/75 px-3 py-2 text-xs font-medium text-[#EC4899] tabular-nums">
                   Chế độ Quản trị viên: Lưu thay đổi sẽ ghi đè kết quả đã chấm ({existingAssessment.logicScore}/10) và lưu vết vào Nhật ký hệ thống.
                 </div>
               )}

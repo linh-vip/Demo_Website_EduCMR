@@ -110,12 +110,12 @@ export function KanbanBoard({
               onDragOver={(e) => handleColumnDragOver(e, column.stage)}
               onDragLeave={(e) => handleColumnDragLeave(e, column.stage)}
               onDrop={(e) => handleColumnDrop(e, column.stage)}
-              className={`flex w-full flex-col rounded-xl border border-t-[3px] bg-slate-100/75 shadow-sm transition-colors duration-150 md:w-[276px] md:shrink-0 xl:min-w-0 xl:flex-1 ${
+              className={`flex w-full flex-col rounded-xl border border-t-[3px] shadow-sm transition-colors duration-150 md:w-[276px] md:shrink-0 xl:min-w-[228px] xl:flex-1 ${
                 column.accentBorder
               } ${
                 isHovered
                   ? "border-[#06B6D4] bg-cyan-50/40 ring-2 ring-[#06B6D4]/25"
-                  : "border-slate-200"
+                  : "border-slate-200 bg-slate-100/75"
               }`}
             >
               {/* Column Header */}

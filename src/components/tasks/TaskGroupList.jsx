@@ -188,7 +188,7 @@ export function TaskGroupList({
                       </div>
 
                       {/* Student & Content */}
-                      <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                           <span
                             className={`text-sm font-semibold ${

@@ -76,8 +76,7 @@ export function RevenueTrendChart({ monthlySeries, selectedTrack, periodLabel })
           {visibleTracks.map((track) => (
             <span key={track.key} className="inline-flex items-center gap-1.5">
               <span
-                className="h-2.5 w-2.5 rounded-xs"
-                style={{ backgroundColor: track.color }}
+                className={`h-2.5 w-2.5 rounded-xs ${track.dotClass}`}
                 aria-hidden="true"
               />
               <span>
@@ -319,8 +318,7 @@ export function RevenueTrendChart({ monthlySeries, selectedTrack, periodLabel })
                   <div key={trackMeta.key} className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-slate-600">
                       <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: trackMeta.color }}
+                        className={`h-2 w-2 rounded-full ${trackMeta.dotClass}`}
                       />
                       <span>{trackMeta.label.replace(" Webapp", "")}</span>
                     </span>

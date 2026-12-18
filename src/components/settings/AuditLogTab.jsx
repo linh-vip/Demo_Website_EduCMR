@@ -258,7 +258,7 @@ export function AuditLogTab() {
               type="button"
               onClick={handleExportCsv}
               disabled={filteredLogs.length === 0}
-              className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-10 enabled:cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 text-sm font-medium text-white shadow-sm transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span>Xuất nhật ký CSV</span>
@@ -404,6 +404,9 @@ export function AuditLogTab() {
                       </td>
 
                       <td className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2 md:table-cell md:border-t-0 md:border-b md:border-slate-200 md:px-5 md:py-3.5 md:text-right md:align-top">
+                        <span className="text-xs font-medium text-slate-500 md:hidden">
+                          Mức độ
+                        </span>
                         <div className="inline-flex items-center gap-2">
                           <span
                             className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${severityMeta.badgeClass}`}
@@ -415,7 +418,7 @@ export function AuditLogTab() {
                             onClick={() => setSelectedLog(log)}
                             aria-label={`Xem chi tiết sự kiện ${log.action}`}
                             title="Xem chi tiết"
-                            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
                           >
                             <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
                           </button>

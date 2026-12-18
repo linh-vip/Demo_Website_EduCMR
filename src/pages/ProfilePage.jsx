@@ -38,7 +38,7 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <>
       <ProfileHeaderCard />
 
       {/* 3 Profile Tabs */}
@@ -57,10 +57,10 @@ export function ProfilePage() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => handleSelectTab(tab.id)}
-              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.98] sm:flex-initial ${
+              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.98] sm:flex-initial ${
                 isSelected
                   ? "bg-gradient-to-r from-[#2563EB] to-[#06B6D4] font-semibold text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
               <TabIcon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
@@ -76,6 +76,6 @@ export function ProfilePage() {
         {activeTab === "security" && <SecurityTab />}
         {activeTab === "preferences" && <PreferencesTab />}
       </div>
-    </div>
+    </>
   );
 }

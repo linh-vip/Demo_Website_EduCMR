@@ -180,7 +180,7 @@ export function UserFormModal({ isOpen, editingUser, onClose, onSave }) {
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 p-6">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="user-full-name" className="text-xs font-medium text-slate-700">
-              Họ và tên <span className="text-[#EC4899]">*</span>
+              Họ và tên <span className="text-red-600">*</span>
             </label>
             <input
               ref={nameInputRef}
@@ -190,17 +190,21 @@ export function UserFormModal({ isOpen, editingUser, onClose, onSave }) {
               onChange={(e) => setForm((prev) => ({ ...prev, fullName: e.target.value }))}
               placeholder="Ví dụ: Nguyễn Minh Khôi"
               aria-invalid={Boolean(errors.fullName)}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+              className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                errors.fullName
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                  : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+              }`}
             />
             {errors.fullName && (
-              <p className="text-xs font-medium text-[#EC4899]">{errors.fullName}</p>
+              <p className="text-xs font-medium text-red-600">{errors.fullName}</p>
             )}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="user-email" className="text-xs font-medium text-slate-700">
-                Email công việc <span className="text-[#EC4899]">*</span>
+                Email công việc <span className="text-red-600">*</span>
               </label>
               <input
                 id="user-email"
@@ -209,16 +213,20 @@ export function UserFormModal({ isOpen, editingUser, onClose, onSave }) {
                 onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
                 placeholder="ten.ho@educrm.vn"
                 aria-invalid={Boolean(errors.email)}
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                  errors.email
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+                }`}
               />
               {errors.email && (
-                <p className="text-xs font-medium text-[#EC4899]">{errors.email}</p>
+                <p className="text-xs font-medium text-red-600">{errors.email}</p>
               )}
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="user-phone" className="text-xs font-medium text-slate-700">
-                Số điện thoại <span className="text-[#EC4899]">*</span>
+                Số điện thoại <span className="text-red-600">*</span>
               </label>
               <input
                 id="user-phone"
@@ -227,10 +235,14 @@ export function UserFormModal({ isOpen, editingUser, onClose, onSave }) {
                 onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
                 placeholder="0909 123 456"
                 aria-invalid={Boolean(errors.phone)}
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 tabular-nums placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                  errors.phone
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+                }`}
               />
               {errors.phone && (
-                <p className="text-xs font-medium text-[#EC4899]">{errors.phone}</p>
+                <p className="text-xs font-medium text-red-600">{errors.phone}</p>
               )}
             </div>
           </div>
@@ -245,7 +257,7 @@ export function UserFormModal({ isOpen, editingUser, onClose, onSave }) {
                 value={form.roleKey}
                 disabled={Boolean(form.isCurrentAdmin)}
                 onChange={(e) => handleRoleChange(e.target.value)}
-                className="h-10 w-full cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                className="h-10 w-full enabled:cursor-pointer rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
               >
                 {ADMIN_ROLE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -282,10 +294,14 @@ export function UserFormModal({ isOpen, editingUser, onClose, onSave }) {
                   }))
                 }
                 aria-invalid={Boolean(errors.monthlyKpiTarget)}
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 ${
+                  errors.monthlyKpiTarget
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+                }`}
               />
               {errors.monthlyKpiTarget && (
-                <p className="text-xs font-medium text-[#EC4899]">{errors.monthlyKpiTarget}</p>
+                <p className="text-xs font-medium text-red-600">{errors.monthlyKpiTarget}</p>
               )}
             </div>
           </div>

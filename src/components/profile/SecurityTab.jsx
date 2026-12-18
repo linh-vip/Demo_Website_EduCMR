@@ -55,7 +55,7 @@ function PasswordInputField({
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-xs font-medium text-slate-700">
-        {label} <span className="text-[#EC4899]">*</span>
+        {label} <span className="text-red-600">*</span>
       </label>
       <div className="relative">
         <input
@@ -66,7 +66,11 @@ function PasswordInputField({
           placeholder={placeholder}
           autoComplete="off"
           aria-invalid={Boolean(error)}
-          className="h-10 w-full rounded-lg border border-slate-300 bg-white pr-10 pl-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+          className={`h-10 w-full rounded-lg border bg-white pr-10 pl-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+            error
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+              : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+          }`}
         />
         <button
           type="button"
@@ -81,7 +85,7 @@ function PasswordInputField({
           )}
         </button>
       </div>
-      {error && <p className="text-xs font-medium text-[#EC4899]">{error}</p>}
+      {error && <p className="text-xs font-medium text-red-600">{error}</p>}
     </div>
   );
 }
@@ -139,7 +143,7 @@ export function SecurityTab() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Password Change Card */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-6">
         <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
           <span
             aria-hidden="true"
@@ -235,7 +239,7 @@ export function SecurityTab() {
       {/* Right Column: 2FA + Active Sessions */}
       <div className="flex flex-col gap-5 lg:col-span-6">
         {/* 2FA Toggle Card */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3">
               <span
@@ -284,7 +288,7 @@ export function SecurityTab() {
         </section>
 
         {/* Active Sessions Card */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="border-b border-slate-100 pb-3.5">
             <h3 className="text-base font-semibold text-slate-900">
               Thiết bị đang đăng nhập

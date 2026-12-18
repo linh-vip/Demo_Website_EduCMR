@@ -82,10 +82,10 @@ export function Sidebar({ isOpen, onClose }) {
                     to={item.path}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `group flex min-h-10 items-center gap-2.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
+                      `group flex min-h-10 items-center gap-2.5 rounded-lg border px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] ${
                         isActive
                           ? "border-[#06B6D4]/40 bg-gradient-to-r from-[#2563EB]/25 to-[#06B6D4]/15 font-semibold text-white"
-                          : "border-transparent text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                          : "border-transparent font-medium text-slate-300 hover:bg-white/[0.06] hover:text-white"
                       }`
                     }
                   >
@@ -144,7 +144,7 @@ export function Sidebar({ isOpen, onClose }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 pt-1">
             <label
               htmlFor="account-role-select"
               className="text-[11px] font-medium text-slate-400"
@@ -156,7 +156,7 @@ export function Sidebar({ isOpen, onClose }) {
               value={currentRole}
               onChange={(e) => switchRole(e.target.value)}
               aria-label="Chuyển đổi vai trò tài khoản"
-              className="w-full cursor-pointer rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-2 text-xs font-medium text-slate-100 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+              className="h-9 w-full cursor-pointer rounded-lg border border-slate-700 bg-slate-800/90 px-3 text-xs font-medium text-slate-100 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
             >
               {ROLE_OPTIONS.map((option) => (
                 <option

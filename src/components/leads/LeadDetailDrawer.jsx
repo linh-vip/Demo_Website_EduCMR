@@ -224,10 +224,10 @@ export function LeadDetailDrawer({
               role="tab"
               aria-selected={activeTab === "profile"}
               onClick={() => setActiveTab("profile")}
-              className={`h-8 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+              className={`h-8 rounded-md px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "profile"
                   ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:text-slate-900"
               }`}
             >
               Hồ sơ chi tiết
@@ -237,10 +237,10 @@ export function LeadDetailDrawer({
               role="tab"
               aria-selected={activeTab === "timeline"}
               onClick={() => setActiveTab("timeline")}
-              className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+              className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "timeline"
                   ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:text-slate-900"
               }`}
             >
               <span>Nhật ký tư vấn cuộc gọi</span>

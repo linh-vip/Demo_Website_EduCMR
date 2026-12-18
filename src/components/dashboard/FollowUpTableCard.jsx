@@ -132,10 +132,10 @@ export function FollowUpTableCard() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setFilterStatus(tab.key)}
-                  className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#06B6D4] ${
+                  className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-3 text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#06B6D4] ${
                     isSelected
                       ? "bg-white font-semibold text-slate-900 shadow-xs"
-                      : "bg-transparent text-slate-600 hover:text-slate-900"
+                      : "bg-transparent font-medium text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <span>{tab.label}</span>

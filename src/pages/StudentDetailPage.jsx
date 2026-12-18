@@ -350,10 +350,10 @@ export function StudentDetailPage() {
               role="tab"
               aria-selected={activeTab === "academic"}
               onClick={() => setActiveTab("academic")}
-              className={`h-9 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+              className={`h-9 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "academic"
                   ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:text-slate-900"
               }`}
             >
               1. Tiến độ &amp; Đồ án
@@ -364,10 +364,10 @@ export function StudentDetailPage() {
               role="tab"
               aria-selected={activeTab === "tuition"}
               onClick={() => setActiveTab("tuition")}
-              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "tuition"
                   ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:text-slate-900"
               }`}
             >
               {!canViewFinance && <Lock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />}
@@ -379,10 +379,10 @@ export function StudentDetailPage() {
               role="tab"
               aria-selected={activeTab === "care"}
               onClick={() => setActiveTab("care")}
-              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+              className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                 activeTab === "care"
                   ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  : "font-medium text-slate-600 hover:text-slate-900"
               }`}
             >
               <span>3. Chăm sóc &amp; Upsell</span>

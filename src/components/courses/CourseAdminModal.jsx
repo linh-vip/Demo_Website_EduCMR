@@ -210,10 +210,10 @@ export function CourseAdminModal({
                   setEntityType("course");
                   setError("");
                 }}
-                className={`h-9 rounded-md text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+                className={`h-9 rounded-md text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                   entityType === "course"
                     ? "bg-white font-semibold text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    : "font-medium text-slate-600 hover:text-slate-900"
                 }`}
               >
                 + Thêm Khóa học mới
@@ -224,10 +224,10 @@ export function CourseAdminModal({
                   setEntityType("class");
                   setError("");
                 }}
-                className={`h-9 rounded-md text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+                className={`h-9 rounded-md text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
                   entityType === "class"
                     ? "bg-white font-semibold text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    : "font-medium text-slate-600 hover:text-slate-900"
                 }`}
               >
                 + Mở Lớp khai giảng
@@ -542,7 +542,7 @@ export function CourseAdminModal({
                         onClose();
                       }
                     }}
-                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-pink-200 bg-pink-50 px-3.5 text-sm font-medium text-[#EC4899] transition-colors hover:bg-[#EC4899] hover:text-white focus-visible:outline-2 focus-visible:outline-[#EC4899] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex h-10 enabled:cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-pink-200 bg-pink-50 px-3.5 text-sm font-medium text-[#EC4899] transition-colors hover:bg-[#EC4899] hover:text-white focus-visible:outline-2 focus-visible:outline-[#EC4899] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                     <span>Xóa khóa học</span>

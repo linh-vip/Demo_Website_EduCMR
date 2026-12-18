@@ -361,7 +361,7 @@ export function UserManagementTab() {
                       className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-150 md:table-row md:rounded-none md:border-0 md:p-0 md:hover:bg-slate-50"
                     >
                       {/* Avatar + Name & Email */}
-                      <td className="flex items-center gap-3 md:table-cell md:border-b md:border-slate-200 md:px-5 md:py-3.5 md:align-middle">
+                      <td className="block md:table-cell md:border-b md:border-slate-200 md:px-5 md:py-3.5 md:align-middle">
                         <div className="flex items-center gap-3">
                           <span
                             aria-hidden="true"
@@ -450,12 +450,12 @@ export function UserManagementTab() {
                       </td>
 
                       {/* Actions */}
-                      <td className="flex flex-wrap items-center justify-end gap-1.5 border-t border-slate-100 pt-2.5 md:table-cell md:whitespace-nowrap md:border-t-0 md:border-b md:border-slate-200 md:px-5 md:py-3.5 md:text-right md:align-middle">
-                        <div className="inline-flex flex-wrap items-center justify-end gap-1.5 md:flex-nowrap">
+                      <td className="block border-t border-slate-100 pt-2.5 md:table-cell md:whitespace-nowrap md:border-t-0 md:border-b md:border-slate-200 md:px-5 md:py-3.5 md:text-right md:align-middle">
+                        <div className="flex flex-wrap items-center justify-end gap-1.5 md:inline-flex md:flex-nowrap">
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(user)}
-                            className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
+                            className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
                           >
                             <Pencil className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                             <span>Chỉnh sửa</span>
@@ -464,10 +464,12 @@ export function UserManagementTab() {
                           <button
                             type="button"
                             onClick={() => setResetTargetUser(user)}
-                            className="inline-flex h-8 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
+                            title="Đặt lại mật khẩu"
+                            aria-label="Đặt lại mật khẩu"
+                            className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97]"
                           >
                             <KeyRound className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                            <span>Đặt lại mật khẩu</span>
+                            <span>Đặt lại MK</span>
                           </button>
 
                           <button
@@ -481,10 +483,10 @@ export function UserManagementTab() {
                                   : "Mở khóa tài khoản này"
                             }
                             onClick={() => toggleUserLock(user.id)}
-                            className={`inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 ${
+                            className={`inline-flex h-9 enabled:cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 ${
                               isActive
-                                ? "cursor-pointer border-pink-200 bg-pink-50/70 text-[#EC4899] hover:bg-pink-50"
-                                : "cursor-pointer border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70"
+                                ? "border-pink-200 bg-pink-50/70 text-[#EC4899] hover:bg-pink-50"
+                                : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100/70"
                             }`}
                           >
                             {isActive ? (

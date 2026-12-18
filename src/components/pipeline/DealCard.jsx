@@ -132,7 +132,7 @@ export function DealCard({
           )}
 
           {currentStage === "enrolled" && lead.enrollmentInfo?.classCode && (
-            <div className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
+            <div className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 tabular-nums">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
               <span>Đã xếp lớp {lead.enrollmentInfo.classCode}</span>
             </div>

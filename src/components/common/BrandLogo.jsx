@@ -98,7 +98,7 @@ export function BrandLogo({ onClick }) {
       </svg>
 
       <div className="flex min-w-0 flex-col leading-none">
-        <span className="text-[18px] font-extrabold tracking-tight">
+        <span className="text-[18px] font-bold tracking-tight">
           <span className="text-[#3B82F6]">Edu</span>
           <span className="text-[#06B6D4]">CRM</span>
           <span className="text-[#EC4899]">.</span>

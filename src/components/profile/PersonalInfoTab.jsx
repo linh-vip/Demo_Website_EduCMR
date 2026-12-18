@@ -99,7 +99,7 @@ export function PersonalInfoTab() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
     >
       <div className="border-b border-slate-100 pb-4">
         <h3 className="text-base font-semibold text-slate-900">
@@ -114,7 +114,7 @@ export function PersonalInfoTab() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="profile-full-name" className="text-xs font-medium text-slate-700">
-            Họ và tên <span className="text-[#EC4899]">*</span>
+            Họ và tên <span className="text-red-600">*</span>
           </label>
           <input
             id="profile-full-name"
@@ -125,16 +125,20 @@ export function PersonalInfoTab() {
               setErrors((prev) => ({ ...prev, fullName: "" }));
             }}
             aria-invalid={Boolean(errors.fullName)}
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+            className={`h-10 w-full rounded-lg border bg-white px-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 ${
+              errors.fullName
+                ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+            }`}
           />
           {errors.fullName && (
-            <p className="text-xs font-medium text-[#EC4899]">{errors.fullName}</p>
+            <p className="text-xs font-medium text-red-600">{errors.fullName}</p>
           )}
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="profile-phone" className="text-xs font-medium text-slate-700">
-            Số điện thoại <span className="text-[#EC4899]">*</span>
+            Số điện thoại <span className="text-red-600">*</span>
           </label>
           <input
             id="profile-phone"
@@ -146,10 +150,14 @@ export function PersonalInfoTab() {
             }}
             placeholder="0909.123.456"
             aria-invalid={Boolean(errors.phone)}
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+            className={`h-10 w-full rounded-lg border bg-white px-3 text-sm font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 ${
+              errors.phone
+                ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+            }`}
           />
           {errors.phone && (
-            <p className="text-xs font-medium text-[#EC4899]">{errors.phone}</p>
+            <p className="text-xs font-medium text-red-600">{errors.phone}</p>
           )}
         </div>
 
@@ -331,7 +339,7 @@ export function PersonalInfoTab() {
             type="button"
             disabled={!isDirty}
             onClick={handleRevert}
-            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-10 enabled:cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06B6D4] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <RotateCcw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Hoàn tác thay đổi</span>

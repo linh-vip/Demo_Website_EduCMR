@@ -66,7 +66,7 @@ export function CourseCatalogGrid({
                     {formatVnd(course.tuition)}
                   </div>
                 </div>
-                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 tabular-nums">
                   {course.installmentSummary}
                 </span>
               </div>
@@ -131,7 +131,7 @@ export function CourseCatalogGrid({
                   }
                   onClick={() => onDeleteCourse(course)}
                   aria-label={`Xóa khóa học ${course.title}`}
-                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-lg border border-pink-200 bg-pink-50/70 px-3 text-sm font-medium text-[#EC4899] transition-colors hover:bg-[#EC4899] hover:text-white focus-visible:outline-2 focus-visible:outline-[#EC4899] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex h-9 enabled:cursor-pointer items-center justify-center gap-1 rounded-lg border border-pink-200 bg-pink-50/70 px-3 text-sm font-medium text-[#EC4899] transition-colors hover:bg-[#EC4899] hover:text-white focus-visible:outline-2 focus-visible:outline-[#EC4899] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                   <span>Xóa</span>

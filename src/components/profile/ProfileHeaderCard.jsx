@@ -165,7 +165,7 @@ export function ProfileHeaderCard() {
   return (
     <section
       aria-label="Tổng quan hồ sơ cá nhân"
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
     >
       {/* Brand Banner */}
       <div className="relative h-24 bg-gradient-to-r from-[#2563EB] via-[#0284C7] to-[#06B6D4]">
@@ -251,7 +251,7 @@ export function ProfileHeaderCard() {
                   <button
                     type="button"
                     onClick={handleRemoveAvatar}
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#EC4899] hover:underline focus-visible:outline-2 focus-visible:outline-[#EC4899]"
+                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#EC4899] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899]"
                   >
                     <Trash2 className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
                     <span>Gỡ ảnh</span>

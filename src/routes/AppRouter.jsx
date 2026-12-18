@@ -8,7 +8,6 @@ import { CoursesClassesPage } from "../pages/CoursesClassesPage";
 import { DashboardPage } from "../pages/DashboardPage";
 import { LeadsPage } from "../pages/LeadsPage";
 import { PipelinePage } from "../pages/PipelinePage";
-import { PlaceholderPage } from "../pages/PlaceholderPage";
 import { ProfilePage } from "../pages/ProfilePage";
 import { ReportsPage } from "../pages/ReportsPage";
 import { SettingsPage } from "../pages/SettingsPage";
@@ -107,18 +106,6 @@ function ProtectedRoute({ allowedRoles, routeLabel, showForbidden = false, child
 }
 
 export function AppRouter() {
-  const placeholderRoutes = NAV_ITEMS.filter(
-    (item) =>
-      item.path !== "/dashboard" &&
-      item.path !== "/tasks" &&
-      item.path !== "/leads" &&
-      item.path !== "/pipeline" &&
-      item.path !== "/trial-assessments" &&
-      item.path !== "/students" &&
-      item.path !== "/courses-classes" &&
-      item.path !== "/reports" &&
-      item.path !== "/settings"
-  );
   const tasksRoute = NAV_ITEMS.find((item) => item.path === "/tasks");
   const leadsRoute = NAV_ITEMS.find((item) => item.path === "/leads");
   const pipelineRoute = NAV_ITEMS.find((item) => item.path === "/pipeline");
@@ -278,21 +265,6 @@ export function AppRouter() {
               </ProtectedRoute>
             }
           />
-
-          {placeholderRoutes.map((route) => (
-            <Route
-              key={route.id}
-              path={route.path}
-              element={
-                <ProtectedRoute
-                  allowedRoles={route.allowedRoles}
-                  routeLabel={route.defaultLabel}
-                >
-                  <PlaceholderPage routePath={route.path} />
-                </ProtectedRoute>
-              }
-            />
-          ))}
 
           <Route path="/courses" element={<Navigate to="/courses-classes" replace />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

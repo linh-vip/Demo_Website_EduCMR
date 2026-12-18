@@ -102,7 +102,7 @@ export function DeleteLeadModal({
             <label htmlFor="delete-lead-reason" className="text-xs font-medium text-slate-700">
               Lý do xóa hồ sơ{" "}
               {requireDeleteReason ? (
-                <span className="text-[#EC4899]">*</span>
+                <span className="text-red-600">*</span>
               ) : (
                 <span className="text-slate-400">(tuỳ chọn)</span>
               )}
@@ -118,9 +118,13 @@ export function DeleteLeadModal({
               }}
               placeholder="Ví dụ: Trùng số điện thoại đã đăng ký hoặc dữ liệu spam từ biểu mẫu..."
               aria-invalid={Boolean(error)}
-              className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+              className={`w-full resize-y rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                error
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                  : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+              }`}
             />
-            {error && <p className="text-xs font-medium text-[#EC4899]">{error}</p>}
+            {error && <p className="text-xs font-medium text-red-600">{error}</p>}
           </div>
 
           <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end sm:gap-2.5">

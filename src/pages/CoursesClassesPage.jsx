@@ -165,10 +165,10 @@ export function CoursesClassesPage() {
           role="tab"
           aria-selected={activeTab === "courses"}
           onClick={() => setActiveTab("courses")}
-          className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+          className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
             activeTab === "courses"
               ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-              : "text-slate-600 hover:text-slate-900"
+              : "font-medium text-slate-600 hover:text-slate-900"
           }`}
         >
           <span>Danh mục Khóa học &amp; Đề cương</span>
@@ -188,10 +188,10 @@ export function CoursesClassesPage() {
           role="tab"
           aria-selected={activeTab === "classes"}
           onClick={() => setActiveTab("classes")}
-          className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
+          className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg px-4 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#06B6D4] ${
             activeTab === "classes"
               ? "border border-cyan-200/80 bg-white font-semibold text-[#2563EB] shadow-xs"
-              : "text-slate-600 hover:text-slate-900"
+              : "font-medium text-slate-600 hover:text-slate-900"
           }`}
         >
           <span>Lịch Khai giảng &amp; Sĩ số lớp</span>

@@ -12,7 +12,7 @@ export function ToastNotification() {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none fixed top-[3px] left-1/2 z-[80] flex w-[calc(100%-24px)] max-w-[420px] -translate-x-1/2 flex-col gap-2 sm:w-full sm:max-w-[400px]"
+      className="pointer-events-none fixed top-3 left-1/2 z-[80] flex w-[calc(100%-24px)] max-w-[420px] -translate-x-1/2 flex-col gap-2 sm:w-full sm:max-w-[400px]"
     >
       {toasts.map((toast) => {
         const isSuccess = toast.variant === "success";
@@ -47,7 +47,7 @@ export function ToastNotification() {
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Đóng thông báo"
-              className="-mr-1 -mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-blue-400"
+              className="-mr-1 -mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#06B6D4]"
             >
               <X className="h-3.5 w-3.5" strokeWidth={2} />
             </button>

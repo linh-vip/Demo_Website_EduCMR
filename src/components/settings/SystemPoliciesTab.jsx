@@ -140,13 +140,17 @@ export function SystemPoliciesTab() {
                 }))
               }
               aria-invalid={Boolean(errors.maxSalesScholarship)}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+              className={`h-10 w-full rounded-lg border bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 ${
+                errors.maxSalesScholarship
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                  : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+              }`}
             />
             <p className="text-xs text-slate-500">
               Đề xuất vượt ngưỡng này sẽ tự động chuyển Trưởng phòng / Quản trị viên duyệt.
             </p>
             {errors.maxSalesScholarship && (
-              <p className="text-xs font-medium text-[#EC4899]">{errors.maxSalesScholarship}</p>
+              <p className="text-xs font-medium text-red-600">{errors.maxSalesScholarship}</p>
             )}
           </div>
 
@@ -167,13 +171,17 @@ export function SystemPoliciesTab() {
                 }))
               }
               aria-invalid={Boolean(errors.leadSlaHours)}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+              className={`h-10 w-full rounded-lg border bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums focus:outline-none focus:ring-2 ${
+                errors.leadSlaHours
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                  : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+              }`}
             />
             <p className="text-xs text-slate-500">
               Hồ sơ không có nhật ký chăm sóc quá ngưỡng giờ này sẽ gắn thẻ cảnh báo.
             </p>
             {errors.leadSlaHours && (
-              <p className="text-xs font-medium text-[#EC4899]">{errors.leadSlaHours}</p>
+              <p className="text-xs font-medium text-red-600">{errors.leadSlaHours}</p>
             )}
           </div>
 
@@ -225,10 +233,14 @@ export function SystemPoliciesTab() {
               value={form.brandName}
               onChange={(e) => setForm((prev) => ({ ...prev, brandName: e.target.value }))}
               aria-invalid={Boolean(errors.brandName)}
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+              className={`h-10 w-full rounded-lg border bg-white px-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 ${
+                errors.brandName
+                  ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                  : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+              }`}
             />
             {errors.brandName && (
-              <p className="text-xs font-medium text-[#EC4899]">{errors.brandName}</p>
+              <p className="text-xs font-medium text-red-600">{errors.brandName}</p>
             )}
           </div>
 
@@ -256,10 +268,14 @@ export function SystemPoliciesTab() {
                 value={form.supportEmail}
                 onChange={(e) => setForm((prev) => ({ ...prev, supportEmail: e.target.value }))}
                 aria-invalid={Boolean(errors.supportEmail)}
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/20"
+                className={`h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 ${
+                  errors.supportEmail
+                    ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                    : "border-slate-300 focus:border-[#06B6D4] focus:ring-[#06B6D4]/20"
+                }`}
               />
               {errors.supportEmail && (
-                <p className="text-xs font-medium text-[#EC4899]">{errors.supportEmail}</p>
+                <p className="text-xs font-medium text-red-600">{errors.supportEmail}</p>
               )}
             </div>
           </div>

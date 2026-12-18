@@ -32,9 +32,9 @@ export const REPORT_TRACK_OPTIONS = [
 ];
 
 export const TRACK_SERIES_META = [
-  { key: "Fullstack Webapp", label: "Fullstack Webapp", color: "#2563EB", badgeTone: "blue" },
-  { key: "Frontend ReactJS", label: "Frontend ReactJS", color: "#06B6D4", badgeTone: "cyan" },
-  { key: "Backend Laravel/Node", label: "Backend Laravel/Node", color: "#EC4899", badgeTone: "pink" },
+  { key: "Fullstack Webapp", label: "Fullstack Webapp", color: "#2563EB", dotClass: "bg-[#2563EB]", badgeTone: "blue" },
+  { key: "Frontend ReactJS", label: "Frontend ReactJS", color: "#06B6D4", dotClass: "bg-[#06B6D4]", badgeTone: "cyan" },
+  { key: "Backend Laravel/Node", label: "Backend Laravel/Node", color: "#EC4899", dotClass: "bg-[#EC4899]", badgeTone: "pink" },
 ];
 
 /**
